@@ -1,6 +1,6 @@
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'fs/promises';
 import { tmpdir } from 'os';
-import { join, resolve } from 'path';
+import { join, resolve, sep } from 'path';
 import { validateProject } from '../../packages/cli/dist/commands/validate.js';
 import { createGenesisMcpServer } from '../../packages/mcp/dist/server.js';
 
@@ -67,7 +67,13 @@ describe('t19 plugin e2e', () => {
 async function installFixturePlugin(projectRoot: string): Promise<void> {
   const installedPluginPath = join(projectRoot, 'node_modules', 'genesis-plugin-example');
   await mkdir(join(projectRoot, 'node_modules'), { recursive: true });
-  await cp(pluginFixture, installedPluginPath, { recursive: true });
+  // Skip node_modules when copying the fixture: a workspace install symlinks
+  // @genesis/engine there, and recreating that symlink fails on Windows (EPERM).
+  // The plugin imports @genesis/engine as types only, so it is not needed at runtime.
+  await cp(pluginFixture, installedPluginPath, {
+    recursive: true,
+    filter: (source) => !source.split(sep).includes('node_modules'),
+  });
 
   const packagePath = join(projectRoot, 'package.json');
   const packageRaw = await readFile(packagePath, 'utf-8');

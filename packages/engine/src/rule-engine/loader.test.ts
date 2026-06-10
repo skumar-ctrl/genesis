@@ -1,6 +1,6 @@
 import { describe, test, expect, beforeEach, afterEach } from '@jest/globals';
 import { mkdir, rm, writeFile, cp, readFile } from 'fs/promises';
-import { join, relative, resolve } from 'path';
+import { join, relative, resolve, sep } from 'path';
 import { tmpdir } from 'os';
 import { loadPlugins } from './loader.js';
 import { FormatterRegistry } from '../output/formatter-registry.js';
@@ -82,7 +82,13 @@ async function installFixturePlugin(projectRoot: string, packageName: string): P
     '../../tests/fixtures/genesis-plugin-example',
   );
   const destination = join(projectRoot, 'node_modules', packageName);
-  await cp(fixturePath, destination, { recursive: true });
+  // Skip node_modules when copying the fixture: a workspace install symlinks
+  // @genesis/engine there, and recreating that symlink fails on Windows (EPERM).
+  // The plugin imports @genesis/engine as types only, so it is not needed at runtime.
+  await cp(fixturePath, destination, {
+    recursive: true,
+    filter: (source) => !source.split(sep).includes('node_modules'),
+  });
 }
 
 async function installIncompatiblePlugin(projectRoot: string): Promise<void> {

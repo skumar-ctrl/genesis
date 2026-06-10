@@ -8,7 +8,17 @@
       "import": "./dist/index.js"
     }
   },
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "clean": "rimraf dist tsconfig.tsbuildinfo"
+  },
   "peerDependencies": {
     "@genesis/engine": "^0.1.0"
+  },
+  "devDependencies": {
+    "@genesis/engine": "workspace:*",
+    "@types/node": "20.14.11",
+    "rimraf": "5.0.10",
+    "typescript": "5.5.4"
   }
 }

@@ -10,6 +10,8 @@ const COMPLETION_COMMANDS = [
   'migrate',
   'explain',
   'search',
+  'mcp',
+  'registry',
   'doctor',
   'completion',
 ];

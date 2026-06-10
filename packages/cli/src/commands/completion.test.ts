@@ -43,4 +43,13 @@ describe('generateCompletionScript', () => {
     expect(script).toContain('complete -c genesis -f -a "validate"');
     expect(script).toContain('complete -c genesis -f -l "json"');
   });
+
+  test.each(['bash', 'zsh', 'fish'] as const)(
+    'includes mcp and registry commands in %s script',
+    (shell) => {
+      const script = generateCompletionScript(shell);
+      expect(script).toContain('mcp');
+      expect(script).toContain('registry');
+    },
+  );
 });

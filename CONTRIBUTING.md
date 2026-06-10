@@ -165,7 +165,7 @@ Tests run with `NO_COLOR=1` via `packages/cli/src/test/setup-no-color.ts` so ass
 
 ## 6. Release
 
-Releases are managed manually for now — bump the affected package `version` field, update [`CHANGELOG.md`](./CHANGELOG.md), tag, and publish via `pnpm --filter <pkg> publish`. A release-automation tool can be re-introduced later; the previous Changesets setup was removed to keep the toolchain minimal.
+Releases are managed manually for now — bump the affected package `version` field, tag, and publish via `pnpm --filter <pkg> publish`. A release-automation tool can be re-introduced later; the previous Changesets setup was removed to keep the toolchain minimal.
 
 ---
 
@@ -177,6 +177,5 @@ Releases are managed manually for now — bump the affected package `version` fi
 
 ## 8. Where to ask
 
-- Look at [`HANDOFF.md`](./HANDOFF.md) — that's the running state of in-flight work.
 - Read [`docs/platform-spec.md`](./docs/platform-spec.md) for original design intent.
 - Read [`docs/standards.md`](./docs/standards.md) for what the rules are encoding.

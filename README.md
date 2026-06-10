@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Genesis logo" width="200" />
+</p>
+
 # Genesis
 
 > **TypeScript Standards Platform** — codify, enforce, scaffold, and migrate to the ITS engineering standards for AWS-Lambda microservices.
@@ -53,8 +57,7 @@ genesis/
 ├── tests/
 │   ├── e2e/                – cross-package E2E suite (`pnpm test:e2e`)
 │   └── fixtures/           – sample plugin, sample projects
-├── .github/workflows/ci.yml
-└── HANDOFF.md              – running state of the project for agent handoff
+└── .github/workflows/ci.yml
 ```
 
 Each package ships its own `README.md` with a focused overview, public API, and usage examples.
@@ -261,7 +264,6 @@ See [`docs/plugin-authoring.md`](./docs/plugin-authoring.md).
 | [`docs/platform-spec.md`](./docs/platform-spec.md) | Original Genesis platform spec |
 | [`docs/plugin-authoring.md`](./docs/plugin-authoring.md) | How to author a third-party rule plugin |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Day-1 setup, coding standards, testing, releasing |
-| [`HANDOFF.md`](./HANDOFF.md) | Snapshot of in-flight work for agent handoff |
 | [`packages/*/README.md`](./packages) | Focused per-package guides |
 
 ---

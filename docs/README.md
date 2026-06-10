@@ -11,5 +11,4 @@ See also:
 
 - [`../README.md`](../README.md) — repo overview, quickstart, monorepo layout
 - [`../CONTRIBUTING.md`](../CONTRIBUTING.md) — day-1 onboarding for Genesis contributors
-- [`../HANDOFF.md`](../HANDOFF.md) — current state snapshot
 - [`../packages/*/README.md`](../packages) — focused per-package guides

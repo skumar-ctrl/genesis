@@ -1,0 +1,7 @@
+{
+  "name": "@its/api002-missing-service",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc"
+  }
+}

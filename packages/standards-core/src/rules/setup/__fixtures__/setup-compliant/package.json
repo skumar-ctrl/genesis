@@ -1,0 +1,21 @@
+{
+  "name": "setup-compliant-fixture",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "pnpm lint && pnpm test && tsc --build",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "test": "jest",
+    "test:unit": "jest --testPathPattern=tests/unit",
+    "test:integration": "jest --config jest.integration.config.js",
+    "test:integration:local": "STAGE=local jest --config jest.integration.config.js",
+    "test:integration:dev": "STAGE=dev jest --config jest.integration.config.js",
+    "test:e2e": "jest --testPathPattern=tests/e2e",
+    "docs:validate": "redocly lint docs/openapi.yaml",
+    "docs:serve": "redocly preview-docs docs/openapi.yaml",
+    "start": "sam local start-api",
+    "start:local": "sam local start-api --env-vars .env",
+    "generate": "openapi-typescript docs/openapi.yaml --output src/schemas/openapi.d.ts",
+    "precommit": "pnpm lint && pnpm test"
+  }
+}

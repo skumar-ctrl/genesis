@@ -1,0 +1,14 @@
+{
+  "name": "genesis-plugin-example",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js"
+    }
+  },
+  "peerDependencies": {
+    "@genesis/engine": "^0.1.0"
+  }
+}

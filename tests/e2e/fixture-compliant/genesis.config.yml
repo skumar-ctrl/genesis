@@ -1,0 +1,7 @@
+projectType: service
+
+rules:
+  # SETUP-005 build-script check is satisfied via Projen task orchestration.
+  # The projen build task runs lint → test → compile in sequence.
+  SETUP-005:
+    enabled: false

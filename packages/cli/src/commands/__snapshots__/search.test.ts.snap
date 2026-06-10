@@ -1,0 +1,12 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`searchRules search text output matches snapshot 1`] = `
+"Found 2 rule(s) for "structured logging".
++---------+-------------------------------+---------------+----------+---------------------------------------+
+| Rule ID | Name                          | Category      | Severity | Tags                                  |
++---------+-------------------------------+---------------+----------+---------------------------------------+
+| OBS-001 | No bare console logging       | observability | error    | logging, observability, chassis       |
++---------+-------------------------------+---------------+----------+---------------------------------------+
+| OBS-007 | ChassisLibs HTTP clients only | observability | error    | http, chassis, observability, tracing |
++---------+-------------------------------+---------------+----------+---------------------------------------+"
+`;

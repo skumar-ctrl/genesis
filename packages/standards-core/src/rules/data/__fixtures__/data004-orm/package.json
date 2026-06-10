@@ -1,0 +1,7 @@
+{
+  "name": "@its/data004-orm-service",
+  "version": "1.0.0",
+  "dependencies": {
+    "typeorm": "^0.3.20"
+  }
+}

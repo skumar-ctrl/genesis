@@ -1,0 +1,12 @@
+version: "1.0"
+projectType: service
+rules:
+  FLOW-001:
+    enabled: false
+    reason: "Legacy branch history predates enforced work-item naming."
+  FLOW-002:
+    enabled: false
+    reason: "Legacy repo intentionally skips PR template enforcement during migration."
+  SETUP-005:
+    enabled: false
+    reason: "Build policy enforced by external CI pipeline in this fixture."

@@ -1,0 +1,8 @@
+{
+  "name": "@its/sec002-allowedpatterns-service",
+  "version": "1.0.0",
+  "dependencies": {
+    "@its/shared": "workspace:*",
+    "lodash": "4.17.21"
+  }
+}

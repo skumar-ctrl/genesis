@@ -1,0 +1,7 @@
+{
+  "name": "setup005-bad-build-fixture",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc --build"
+  }
+}

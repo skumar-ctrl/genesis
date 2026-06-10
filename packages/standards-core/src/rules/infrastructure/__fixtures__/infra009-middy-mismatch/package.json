@@ -1,0 +1,9 @@
+{
+  "name": "@its/infra009-middy-mismatch-service",
+  "version": "1.0.0",
+  "dependencies": {
+    "@middy/core": "^6.1.0",
+    "@middy/validator": "^5.4.0",
+    "@middy/http-json-body-parser": "^5.0.0"
+  }
+}

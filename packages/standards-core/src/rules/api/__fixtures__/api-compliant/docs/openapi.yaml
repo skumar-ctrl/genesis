@@ -1,0 +1,35 @@
+openapi: "3.0.3"
+info:
+  title: Test Service API
+  version: "1.0.0"
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+  /warmup:
+    get:
+      summary: Warmup
+      responses:
+        "200":
+          description: OK
+  /v1/user/{id}:
+    get:
+      summary: Get user
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+  /v1/user:
+    post:
+      summary: Create user
+      responses:
+        "201":
+          description: Created

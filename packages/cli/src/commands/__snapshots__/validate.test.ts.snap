@@ -1,0 +1,14 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`formatters text formatter plain output matches snapshot 1`] = `
+"src/index.ts (1)
+  ERROR ARCH-001:1 Missing @its/chassislibs dependency.
+     -> Add @its/chassislibs to dependencies in package.json.
+     (fixable) genesis fix --rule ARCH-001
+
+Score:     72/100
+Findings:  1 errors, 0 warnings, 0 info
+Rules:     45 run | 0 skipped | 0 N/A
+Duration:  200ms
+Verdict:   ✖ 1 issue(s)"
+`;

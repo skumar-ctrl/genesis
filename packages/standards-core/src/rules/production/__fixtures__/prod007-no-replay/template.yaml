@@ -1,0 +1,11 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  OrderQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      RedrivePolicy:
+        deadLetterTargetArn: "arn:aws:sqs:eu-west-1:123456789012:OrderQueueDLQ"
+        maxReceiveCount: 3
+  OrderQueueDLQ:
+    Type: AWS::SQS::Queue

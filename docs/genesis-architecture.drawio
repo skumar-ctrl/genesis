@@ -1,0 +1,233 @@
+<mxfile host="app.diagrams.net" agent="Oz Senior Principal Engineer" version="24.0.0">
+  <diagram id="genesis-architecture" name="Genesis Architecture">
+    <mxGraphModel dx="1434" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2260" pageHeight="1560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===================== BAND BACKGROUNDS (back layer) ===================== -->
+        <mxCell id="bA" value="Consumers &amp; Actors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF1F5;strokeColor=#5B6B7B;strokeWidth=2;fontSize=18;fontStyle=1;fontColor=#3E4C59;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="1440" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="bB" value="Interface Layer — entry points (run / serve)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FB;strokeColor=#2C6CB0;strokeWidth=2;fontSize=18;fontStyle=1;fontColor=#1F5187;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="330" width="1440" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="bC" value="Capability Layer — rule set &amp; scaffolder" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF5EC;strokeColor=#2E7D43;strokeWidth=2;fontSize=18;fontStyle=1;fontColor=#216234;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="660" width="1440" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="bD" value="Core Runtime — @genesis/engine (v0.1.0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFEAF7;strokeColor=#5E35B1;strokeWidth=2;fontSize=18;fontStyle=1;fontColor=#4A2792;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="940" width="1440" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="bE" value="Local Project State — .genesis/ &amp; config" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBF3E2;strokeColor=#B7791F;strokeWidth=2;fontSize=18;fontStyle=1;fontColor=#8A5A14;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1330" width="1440" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="bExt" value="External Systems &amp; Integrations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E4F3F3;strokeColor=#2C7A7B;strokeWidth=2;fontSize=18;fontStyle=1;fontColor=#1F5A5B;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="120" width="600" height="1390" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== TITLE / METADATA ===================== -->
+        <mxCell id="t1" value="Genesis — TypeScript Standards Platform" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=30;fontStyle=1;fontColor=#1F2933;" vertex="1" parent="1">
+          <mxGeometry x="80" y="22" width="1400" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="Component &amp; integration architecture · pnpm monorepo (5 packages) · ESM · TypeScript 5.5.4 · Node ≥ 20&lt;br&gt;Build / dependency order: engine → standards-core → projen-genesis → cli · mcp" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=13;fontColor=#52606D;" vertex="1" parent="1">
+          <mxGeometry x="80" y="70" width="1480" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="Author: Senior Principal Engineer (Oz)&lt;br&gt;Updated: 2026-06-10 · v1.0&lt;br&gt;Derived from README, HANDOFF &amp; package manifests" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=top;fontSize=12;fontColor=#52606D;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="24" width="560" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== EDGES (behind component boxes) ===================== -->
+        <mxCell id="ed1" value="runs genesis" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#2C6CB0;fontSize=11;fontColor=#23527C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="c_cli">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed2" value="validate --format ado" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#2C6CB0;fontSize=11;fontColor=#23527C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a2" target="c_cli">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed3" value="MCP: stdio / HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#6B3FA0;fontSize=11;fontColor=#4E2C77;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a3" target="m_mcp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed4" value="publishes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;endArrow=open;endFill=0;dashed=1;strokeColor=#8A94A6;fontSize=11;fontColor=#5B6B7B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a4" target="pl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed5" value="depends on" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;endArrow=open;endFill=0;dashed=1;strokeColor=#8A94A6;fontSize=11;fontColor=#5B6B7B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c_cli" target="sc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed6" value="depends on" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;endArrow=open;endFill=0;dashed=1;strokeColor=#8A94A6;fontSize=11;fontColor=#5B6B7B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c_cli" target="pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed7" value="runRules · loadConfig" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#2C6CB0;fontSize=11;fontColor=#23527C;labelBackgroundColor=#FFFFFF;exitX=0.03;exitY=1;exitDx=0;exitDy=0;entryX=0.05;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_cli" target="e_rule">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="96" y="648" />
+              <mxPoint x="96" y="978" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ed8" value="invokeTool → engine" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#6B3FA0;fontSize=11;fontColor=#4E2C77;labelBackgroundColor=#FFFFFF;exitX=0.97;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m_mcp" target="e_out">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1505" y="648" />
+              <mxPoint x="1505" y="978" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ed9" value="depends on" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;endArrow=open;endFill=0;dashed=1;strokeColor=#8A94A6;fontSize=11;fontColor=#5B6B7B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pg" target="sc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed10" value="depends on" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;endArrow=open;endFill=0;dashed=1;strokeColor=#8A94A6;fontSize=11;fontColor=#5B6B7B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="sc" target="e_rule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed11" value="depends on" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;endArrow=open;endFill=0;dashed=1;strokeColor=#8A94A6;fontSize=11;fontColor=#5B6B7B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pg" target="e_ast">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed12" value="genesis mcp start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#6B3FA0;fontSize=11;fontColor=#4E2C77;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c_cli" target="m_mcp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed13" value="scaffold_service" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#6B3FA0;fontSize=11;fontColor=#4E2C77;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="m_mcp" target="pg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed14" value="reads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#B7791F;fontSize=11;fontColor=#7A5212;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="e_cfg" target="p_cfg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed15" value="read / write" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#B7791F;fontSize=11;fontColor=#7A5212;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="e_cache" target="p_cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed16" value="backup pre-fix" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#B7791F;fontSize=11;fontColor=#7A5212;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="e_ast" target="p_bak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed17" value="writes plan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#B7791F;fontSize=11;fontColor=#7A5212;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="e_mig" target="p_plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed19" value="synthesizes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#C77A1B;fontSize=11;fontColor=#8A551A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pg" target="x_gen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed20" value="pnpm install @its/*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#1F6FB2;fontSize=11;fontColor=#14507F;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="x_gen" target="x_art">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed21" value="SAM deploy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;endArrow=block;endFill=1;strokeColor=#D86613;fontSize=11;fontColor=#9C4A0E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="x_gen" target="x_aws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed23" value="loadPlugins" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;endArrow=open;endFill=0;dashed=1;strokeColor=#8A94A6;fontSize=11;fontColor=#5B6B7B;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pl" target="e_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== CONSUMERS ===================== -->
+        <mxCell id="a1" value="Developer / Maintainer&lt;br&gt;runs the genesis CLI locally" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B6B7B;fontSize=14;fontColor=#3E4C59;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="110" y="175" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="Azure Pipelines CI&lt;br&gt;lint → typecheck → unit → e2e" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B6B7B;fontSize=14;fontColor=#3E4C59;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="470" y="175" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="Coding Agent&lt;br&gt;(Claude / Cursor) — MCP client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B6B7B;fontSize=14;fontColor=#3E4C59;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="830" y="175" width="300" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="Plugin Author&lt;br&gt;ships genesis-plugin-* package" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B6B7B;fontSize=14;fontColor=#3E4C59;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="175" width="300" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== INTERFACE: CLI ===================== -->
+        <mxCell id="c_cli" value="@genesis/cli  ·  bin: genesis&lt;br&gt;depends on: engine · standards-core · projen-genesis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4E6F8;strokeColor=#2C6CB0;fontSize=15;fontStyle=1;fontColor=#1F5187;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="110" y="388" width="810" height="232" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cmd" value="Commands: config · validate · fix · scaffold · migrate · explain · search · mcp · registry · doctor · completion" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FC;strokeColor=#2C6CB0;fontSize=12;fontColor=#23527C;align=left;verticalAlign=middle;spacingLeft=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="140" y="440" width="750" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ui" value="UI layer (src/ui): theme · symbols · printer · spinner · table · box · errors · suggest&lt;br&gt;TTY-aware · NO_COLOR safe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FC;strokeColor=#2C6CB0;fontSize=12;fontColor=#23527C;align=left;verticalAlign=middle;spacingLeft=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="140" y="508" width="360" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="c_fmt" value="Output (src/output): text · json* · ado*&lt;br&gt;*byte-stable · regression-locked" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF3FC;strokeColor=#2C6CB0;fontSize=12;fontColor=#23527C;align=left;verticalAlign=middle;spacingLeft=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="510" y="508" width="380" height="86" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== INTERFACE: MCP ===================== -->
+        <mxCell id="m_mcp" value="@genesis/mcp  ·  bin: genesis-mcp&lt;br&gt;depends on: engine · standards-core · projen-genesis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E5DAF6;strokeColor=#6B3FA0;fontSize=15;fontStyle=1;fontColor=#4E2C77;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="960" y="388" width="520" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="m_tr" value="Transports: stdio · streamable HTTP (daemon, default 127.0.0.1:6288)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0EAFA;strokeColor=#6B3FA0;fontSize=12;fontColor=#4E2C77;align=left;verticalAlign=middle;spacingLeft=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="990" y="440" width="460" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="m_tools" value="Tools (10 built-in): validate · fix · migrate · scaffold · explain · search · list_rules · compliance_score · generate_openapi · add_health_endpoint&lt;br&gt;+ plugin-contributed CommandPlugins" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0EAFA;strokeColor=#6B3FA0;fontSize=12;fontColor=#4E2C77;align=left;verticalAlign=middle;spacingLeft=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="990" y="508" width="460" height="108" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== CAPABILITY LAYER ===================== -->
+        <mxCell id="sc" value="@genesis/standards-core  ·  v3.4.3&lt;br&gt;68 deterministic rules · default GenesisPlugin&lt;br&gt;depends on: engine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D6ECD9;strokeColor=#2E7D43;fontSize=15;fontStyle=1;fontColor=#216234;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="110" y="712" width="560" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="sc_list" value="architecture(8) · api(14) · data(5) · observability(7) · infrastructure(9)&lt;br&gt;security(3) · testing(5) · workflow(3) · setup(5) · production(9)&lt;br&gt;Encodes ITS Global Development Standards (→ External)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF6EC;strokeColor=#2E7D43;fontSize=11;fontColor=#216234;align=left;verticalAlign=middle;spacingLeft=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="140" y="788" width="500" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="pg" value="@genesis/projen-genesis  ·  GenesisAwsLambdaProject&lt;br&gt;depends on: engine · standards-core · projen 0.99" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBE7CE;strokeColor=#C77A1B;fontSize=15;fontStyle=1;fontColor=#8A551A;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="712" width="560" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="pg_list" value="6 components: ChassisLibs · OpenApi · SamTemplate · Testing · SetupScripts · GenesisConfig&lt;br&gt;Synthesizes a service that passes genesis validate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E2;strokeColor=#C77A1B;fontSize=11;fontColor=#8A551A;align=left;verticalAlign=middle;spacingLeft=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="730" y="788" width="500" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="pl" value="Third-party rule plugin&lt;br&gt;genesis-plugin-*&lt;br&gt;(peer-range checked)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#7A7A7A;dashed=1;fontSize=12;fontColor=#4F4F4F;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="712" width="200" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== CORE ENGINE MODULES ===================== -->
+        <mxCell id="e_rule" value="Rule Engine&lt;br&gt;registry · runner (parallel + scoring) · types · loader · compatibility" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7E57C2;fontSize=13;fontColor=#4A2792;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="110" y="996" width="315" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cfg" value="Config&lt;br&gt;loader (extends chain) · resolver (per-path overrides)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7E57C2;fontSize=13;fontColor=#4A2792;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="465" y="996" width="315" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ast" value="AST &amp; Safety (ts-morph)&lt;br&gt;transform · backup · rollback · writable" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7E57C2;fontSize=13;fontColor=#4A2792;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="996" width="315" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="e_out" value="Formatter Registry&lt;br&gt;text / json / ado + plugin formatters" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7E57C2;fontSize=13;fontColor=#4A2792;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="996" width="315" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cache" value="Fingerprint Cache&lt;br&gt;SQLite (better-sqlite3)&lt;br&gt;hashFile · hashContent" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#7E57C2;fontSize=12;fontColor=#4A2792;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="110" y="1148" width="315" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mig" value="Migration&lt;br&gt;planner · scorer · reporter" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7E57C2;fontSize=13;fontColor=#4A2792;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="465" y="1148" width="315" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fs" value="Filesystem&lt;br&gt;.gitignore guard (keeps .genesis/ ignored)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7E57C2;fontSize=13;fontColor=#4A2792;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="1148" width="315" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="e_deps" value="Runtime deps&lt;br&gt;ts-morph · better-sqlite3 · ajv · js-yaml · micromatch · semver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6F2FC;strokeColor=#7E57C2;dashed=1;fontSize=12;fontColor=#4A2792;align=center;verticalAlign=middle;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="1148" width="315" height="128" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== PERSISTENCE ===================== -->
+        <mxCell id="p_cfg" value="genesis.config.yml&lt;br&gt;rule overrides · extends · severities" style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FFF7E8;strokeColor=#B7791F;fontSize=12;fontColor=#7A5212;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="110" y="1386" width="250" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p_cache" value=".genesis/cache.db&lt;br&gt;fingerprints + migration scores" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFF7E8;strokeColor=#B7791F;fontSize=12;fontColor=#7A5212;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="392" y="1386" width="250" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p_bak" value=".genesis/backups/{ts}/&lt;br&gt;pre-fix file snapshots" style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FFF7E8;strokeColor=#B7791F;fontSize=12;fontColor=#7A5212;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="674" y="1386" width="250" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p_plan" value=".genesis/migration-plan.md&lt;br&gt;generated migration plan" style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FFF7E8;strokeColor=#B7791F;fontSize=12;fontColor=#7A5212;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="956" y="1386" width="250" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="p_state" value=".genesis/mcp/server-state.json&lt;br&gt;daemon pid · host · port" style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FFF7E8;strokeColor=#B7791F;fontSize=12;fontColor=#7A5212;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1238" y="1386" width="250" height="96" as="geometry" />
+        </mxCell>
+
+        <!-- ===================== EXTERNAL SYSTEMS ===================== -->
+        <mxCell id="x_its" value="ITS Global Development Standards&lt;br&gt;v3.4.3 — source specification&lt;br&gt;→ encoded as @genesis/standards-core" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#FFF6D6;strokeColor=#B7791F;fontSize=13;fontColor=#7A5212;align=center;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="1595" y="180" width="520" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="x_gen" value="Generated compliant service&lt;br&gt;@its/{name}&lt;br&gt;src/ · template.yaml · docs/openapi.yaml · genesis.config.yml" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEFE0;strokeColor=#2E7D43;fontSize=13;fontColor=#216234;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1595" y="340" width="520" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="x_art" value="Azure Artifacts feed&lt;br&gt;@its/chassislibs · @middy/* · aws-xray-sdk&lt;br&gt;auth via ~/.npmrc (PAT — genesis registry login)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D7EAF7;strokeColor=#1F6FB2;fontSize=13;fontColor=#14507F;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1595" y="510" width="520" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="x_aws" value="AWS&lt;br&gt;Lambda runtime · API Gateway&lt;br&gt;SAM / CloudFormation deploy target" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE3CE;strokeColor=#D86613;fontSize=13;fontColor=#9C4A0E;align=center;verticalAlign=middle;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1595" y="670" width="520" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="lg" value="Legend&lt;br&gt;&lt;br&gt;Bands = architectural layers (color-coded).&lt;br&gt;&lt;br&gt;Edges&lt;br&gt;— gray dashed → build dependency (A depends on B)&lt;br&gt;— blue → developer / CI invocation&lt;br&gt;— purple → MCP tool calls&lt;br&gt;— orange → scaffold / synthesis&lt;br&gt;— amber → reads / writes local .genesis state&lt;br&gt;— red-orange → cloud deploy&lt;br&gt;&lt;br&gt;Primary flows&lt;br&gt;1) Dev / CI → CLI → engine&lt;br&gt;2) Agent → MCP → engine&lt;br&gt;3) scaffold → projen-genesis → service → AWS&lt;br&gt;&lt;br&gt;Exit codes: 0 clean · 1 violations · 2 exception" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B6B7B;fontSize=12;fontColor=#3E4C59;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="1595" y="830" width="520" height="430" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

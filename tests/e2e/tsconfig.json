@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "types": ["node", "jest"],
+    "baseUrl": "../../",
+    "rootDir": "../../",
+    "noEmit": true,
+    "paths": {
+      "@genesis/engine": ["../../packages/engine/src/index.ts"],
+      "@genesis/cli": ["../../packages/cli/src/index.ts"],
+      "@genesis/mcp": ["../../packages/mcp/src/server.ts"],
+      "@genesis/standards-core": ["../../packages/standards-core/src/index.ts"]
+    }
+  },
+  "include": ["./**/*.ts", "../../packages/**/*.ts"],
+  "exclude": ["../../node_modules", "../../dist"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@its/api-compliant-service",
+  "version": "1.0.0",
+  "scripts": {
+    "docs:validate": "npx @redocly/cli lint docs/openapi.yaml",
+    "docs:serve": "npx @redocly/cli preview-docs docs/openapi.yaml",
+    "docs:bundle": "npx @redocly/cli bundle docs/openapi.yaml -o docs/openapi.bundle.yaml"
+  }
+}

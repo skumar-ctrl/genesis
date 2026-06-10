@@ -1,0 +1,39 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`explainRule plain explain text output matches snapshot 1`] = `
+"┌─────────────────────────────────────────────────────────┐
+│ OBS-001 — No bare console logging                       │
+│ ─────────────────────────────────────────────────────── │
+│ Severity: error                                         │
+│ Category: observability                                 │
+│ Standards: Rule 23 — Structured Logging via ChassisLibs │
+│ Auto-fix: yes                                           │
+│ Applies to: service, production-service                 │
+│ Tags: logging, observability, chassis                   │
+└─────────────────────────────────────────────────────────┘
+
+Description
+console.log/info/warn/error calls are prohibited. Use tracer.getLogger() from ChassisLibs.
+
+Rationale
+Bare console calls produce unstructured output with no correlation IDs, log levels, or CloudWatch metadata. Structured logging via ChassisLibs ensures all logs are correlated to the request.
+
+Config schema
+{}
+
+Default config
+{}
+
+Fix guidance
+Run genesis fix --rule OBS-001 or follow the rule explanation.
+
+Explanation
+OBS-001: Use tracer.getLogger() — no bare console calls.
+
+All log output must go through the ChassisLibs structured logger:
+  import { tracer } from '@its/chassislibs';
+  const logger = tracer.getLogger();
+  logger.info({ userId }, "user fetched");
+
+Benefits: correlation IDs, structured JSON, X-Ray integration, CloudWatch Insights queries."
+`;

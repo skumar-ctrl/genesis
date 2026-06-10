@@ -1,0 +1,17 @@
+openapi: "3.0.3"
+info:
+  title: UUID format fixture
+  version: "1.0.0"
+paths:
+  /v1/user/{userId}:
+    get:
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: OK

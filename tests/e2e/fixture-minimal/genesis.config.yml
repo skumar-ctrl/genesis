@@ -1,0 +1,6 @@
+version: "1.0"
+projectType: library
+rules:
+  SETUP-005:
+    enabled: false
+    reason: "Library fixture does not use the service build policy rule."

@@ -1,0 +1,10 @@
+trigger:
+  - main
+
+steps:
+  - script: npm ci
+    displayName: 'Install dependencies'
+
+  - script: npm audit --audit-level=high
+    displayName: 'Security audit'
+    continueOnError: true

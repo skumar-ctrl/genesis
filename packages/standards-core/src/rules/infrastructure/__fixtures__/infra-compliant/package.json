@@ -1,0 +1,16 @@
+{
+  "name": "@its/infra-compliant-service",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "audit": "npm audit",
+    "audit:fix": "npm audit fix",
+    "audit:ci": "npm audit --audit-level=high"
+  },
+  "dependencies": {
+    "@its/chassislibs": "1.0.0",
+    "@middy/core": "6.1.0",
+    "@middy/validator": "6.0.0",
+    "@aws-sdk/client-dynamodb": "3.600.0"
+  }
+}

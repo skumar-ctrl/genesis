@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+.genesis/
+.ai/
+.claude/
+.warp/
+.tmp/
+*.js.map
+*.d.ts.map
+.env
+.env.local
+
+# Local validation / lint dumps — never commit
+.lint-report.json
+.lint-nonparsing.txt
+*-validate.json
+*-validate-after-*.json
+
+# Editor/agent caches
+.serena/cache/

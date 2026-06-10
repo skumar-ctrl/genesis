@@ -1,0 +1,25 @@
+openapi: "3.0.3"
+info:
+  title: API001 envelope drift fixture
+  version: "1.0.0"
+paths:
+  /v1/user:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - userId
+                properties:
+                  userId:
+                    type: string

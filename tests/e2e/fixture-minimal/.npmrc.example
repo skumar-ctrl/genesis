@@ -1,0 +1,3 @@
+# Copy to .npmrc and run scripts/auth-azure.sh to authenticate
+@its:registry=https://pkgs.dev.azure.com/your-org/_packaging/your-feed/npm/registry/
+//pkgs.dev.azure.com/your-org/_packaging/your-feed/npm/registry/:always-auth=true

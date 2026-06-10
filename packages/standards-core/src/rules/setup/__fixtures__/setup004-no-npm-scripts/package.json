@@ -1,0 +1,7 @@
+{
+  "name": "setup004-no-npm-scripts-fixture",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "jest"
+  }
+}

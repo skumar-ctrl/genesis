@@ -67,4 +67,4 @@ class GenesisAwsLambdaProject extends typescript.TypeScriptProject {
 pnpm --filter @genesis/projen-genesis test
 ```
 
-`GenesisAwsLambdaProject.test.ts` uses Projen's `synthSnapshot()` to assert every required file exists with the expected content. **62 tests, all green.**
+`GenesisAwsLambdaProject.test.ts` uses Projen's `synthSnapshot()` to assert every required file exists with the expected content. Run `pnpm --filter @genesis/projen-genesis test` to execute the full suite.

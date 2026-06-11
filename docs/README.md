@@ -4,8 +4,8 @@
 |---|---|
 | [`getting-started.md`](./getting-started.md) | 10-minute walkthrough — install, scaffold, validate, fix, configure |
 | [`standards.md`](./standards.md) | The ITS Global Development Standards that Genesis enforces |
-| [`platform-spec.md`](./platform-spec.md) | Original platform spec — full design intent for Genesis itself |
 | [`plugin-authoring.md`](./plugin-authoring.md) | How to author and publish a third-party rule plugin |
+| [`genesis-architecture.drawio`](./genesis-architecture.drawio) | Component and integration architecture diagram (draw.io source) |
 
 See also:
 

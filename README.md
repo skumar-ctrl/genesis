@@ -52,8 +52,8 @@ genesis/
 │   └── mcp/                @genesis/mcp             – MCP server
 ├── docs/
 │   ├── standards.md             – the source standards document
-│   ├── platform-spec.md         – original platform spec
-│   └── plugin-authoring.md      – how to publish a third-party rule plugin
+│   ├── plugin-authoring.md      – how to publish a third-party rule plugin
+│   └── genesis-architecture.drawio – component & integration diagram (draw.io)
 ├── tests/
 │   ├── e2e/                – cross-package E2E suite (`pnpm test:e2e`)
 │   └── fixtures/           – sample plugin, sample projects
@@ -261,8 +261,8 @@ See [`docs/plugin-authoring.md`](./docs/plugin-authoring.md).
 |---|---|
 | [`README.md`](./README.md) (this file) | Overview, quickstart, repo map |
 | [`docs/standards.md`](./docs/standards.md) | The ITS standards Genesis enforces |
-| [`docs/platform-spec.md`](./docs/platform-spec.md) | Original Genesis platform spec |
 | [`docs/plugin-authoring.md`](./docs/plugin-authoring.md) | How to author a third-party rule plugin |
+| [`docs/genesis-architecture.drawio`](./docs/genesis-architecture.drawio) | Component and integration architecture diagram (draw.io source) |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Day-1 setup, coding standards, testing, releasing |
 | [`packages/*/README.md`](./packages) | Focused per-package guides |
 

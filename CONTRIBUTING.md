@@ -54,7 +54,6 @@ packages/
 
 docs/
 ├── standards.md        the ITS standards Genesis enforces (read this first)
-├── platform-spec.md    the original Genesis platform spec
 └── plugin-authoring.md how to publish third-party rule plugins
 
 tests/
@@ -177,5 +176,5 @@ Releases are managed manually for now — bump the affected package `version` fi
 
 ## 8. Where to ask
 
-- Read [`docs/platform-spec.md`](./docs/platform-spec.md) for original design intent.
+- Read the root [`README.md`](./README.md) for Genesis design intent and the repo map.
 - Read [`docs/standards.md`](./docs/standards.md) for what the rules are encoding.

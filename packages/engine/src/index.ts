@@ -5,7 +5,7 @@ export * from './rule-engine/loader.js';
 export * from './rule-engine/compatibility.js';
 export type { ConfigLoadResult } from './config/types.js';
 export { loadConfig, VALID_SEVERITIES } from './config/loader.js';
-export { resolveRuleConfig } from './config/resolver.js';
+export { resolveRuleConfig, resolveSyncConfig } from './config/resolver.js';
 export * from './output/formatter-registry.js';
 export * from './ast/transformer.js';
 export * from './ast/backup.js';

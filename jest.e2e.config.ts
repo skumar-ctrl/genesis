@@ -10,6 +10,7 @@ const config: Config = {
   moduleNameMapper: {
     '^@genesis/engine$': '<rootDir>/packages/engine/src/index.ts',
     '^@genesis/cli$': '<rootDir>/packages/cli/src/index.ts',
+    '^@genesis/codegen$': '<rootDir>/packages/codegen/src/index.ts',
     '^@genesis/mcp$': '<rootDir>/packages/mcp/src/server.ts',
     '^@genesis/projen-genesis$': '<rootDir>/packages/projen-genesis/src/index.ts',
     '^@genesis/standards-core$': '<rootDir>/packages/standards-core/src/index.ts',

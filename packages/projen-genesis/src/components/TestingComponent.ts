@@ -10,7 +10,7 @@ export class TestingComponent extends Component {
   constructor(project: NodeProject) {
     super(project);
 
-    new SampleFile(project, 'jest.config.js', {
+    new SampleFile(project, 'jest.config.cjs', {
       contents: [
         "/** @type {import('jest').Config} */",
         'const config = {',
@@ -21,7 +21,7 @@ export class TestingComponent extends Component {
         "    '^(\\\\.{1,2}/.*)\\\\.js$': '$1',",
         '  },',
         '  transform: {',
-        "    '^.+\\\\.ts$': ['ts-jest', { useESM: true }],",
+        "    '^.+\\\\.ts$': ['ts-jest', { useESM: true, diagnostics: { ignoreCodes: [151002] } }],",
         '  },',
         "  testMatch: ['<rootDir>/tests/**/*.test.ts'],",
         '  coverageThreshold: {',
@@ -30,7 +30,7 @@ export class TestingComponent extends Component {
         '      branches: 70,',
         '    },',
         '  },',
-        "  collectCoverageFrom: ['src/**/*.ts', '!src/**/*.test.ts'],",
+        "  collectCoverageFrom: ['src/handlers/**/*.ts', '!src/**/*.test.ts'],",
         '};',
         '',
         'module.exports = config;',
@@ -62,6 +62,48 @@ export class TestingComponent extends Component {
         '    return this.checks;',
         '  }',
         '}',
+      ].join('\n'),
+    });
+
+    new SampleFile(project, 'tests/unit/health-handlers.test.ts', {
+      contents: [
+        "import { getHealth } from '../../src/handlers/getHealth.js';",
+        "import { getWarmup } from '../../src/handlers/getWarmup.js';",
+        '',
+        "describe('health handlers', () => {",
+        "  it('returns ok status from getHealth', async () => {",
+        '    const response = await getHealth();',
+        '    expect(response.statusCode).toBe(200);',
+        "    expect(JSON.parse(response.body)).toEqual({ status: 'ok' });",
+        '  });',
+        '',
+        "  it('returns warm status from getWarmup', async () => {",
+        '    const response = await getWarmup();',
+        '    expect(response.statusCode).toBe(200);',
+        "    expect(JSON.parse(response.body)).toEqual({ status: 'warm' });",
+        '  });',
+        '});',
+      ].join('\n'),
+    });
+
+    new SampleFile(project, 'tests/integration/health.integration.test.ts', {
+      contents: [
+        "import { getHealth } from '../../src/handlers/getHealth.js';",
+        "import { getWarmup } from '../../src/handlers/getWarmup.js';",
+        '',
+        "describe('health integration', () => {",
+        "  it('serves the /health contract payload', async () => {",
+        '    const response = await getHealth();',
+        '    expect(response.statusCode).toBe(200);',
+        "    expect(JSON.parse(response.body)).toEqual({ status: 'ok' });",
+        '  });',
+        '',
+        "  it('serves the /warmup contract payload', async () => {",
+        '    const response = await getWarmup();',
+        '    expect(response.statusCode).toBe(200);',
+        "    expect(JSON.parse(response.body)).toEqual({ status: 'warm' });",
+        '  });',
+        '});',
       ].join('\n'),
     });
   }

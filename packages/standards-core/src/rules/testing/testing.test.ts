@@ -65,6 +65,12 @@ describe('TEST-001: Jest coverage thresholds', () => {
     expect(v[0]!.message).toMatch(/below required 90/);
   });
 
+  test('violation when multiple Jest config sources are defined', async () => {
+    const v = await TEST001.validate(ctx('test001-multiple-config'), cfg);
+    expect(v.length).toBeGreaterThan(0);
+    expect(v.some((violation) => violation.message.includes('Multiple Jest configuration sources found'))).toBe(true);
+  });
+
   test('fix is a no-op when thresholds are already compliant', async () => {
     const fixes = await TEST001.fix!(ctx('test-compliant'), cfg);
     expect(fixes).toHaveLength(0);

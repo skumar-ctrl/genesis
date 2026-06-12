@@ -43,6 +43,7 @@ cd orders-service
 pnpm install
 pnpm build
 genesis validate .
+genesis sync --check
 # → Score: 100/100  ✔ Compliant
 ```
 
@@ -65,7 +66,21 @@ Every file exists because at least one rule requires it.
 
 ---
 
-## 3. Add Genesis to an existing service
+## 3. OpenAPI as source of truth workflow
+
+Update `docs/openapi.yaml` first, then generate/reconcile code:
+
+```bash
+genesis sync .            # apply generated changes
+genesis sync --dry-run    # preview without writing
+genesis sync --check      # CI drift gate (exit 1 when out of sync)
+```
+
+When `sync.enabled: true` in `genesis.config.yml`, `genesis validate .` also runs `SYNC-*` drift rules.
+
+---
+
+## 4. Add Genesis to an existing service
 
 ```bash
 cd path/to/legacy-service
@@ -98,7 +113,7 @@ The migration cache stores runs so you can compare score deltas (`▲` / `▼`) 
 
 ---
 
-## 4. Understand a rule
+## 5. Understand a rule
 
 ```bash
 genesis explain ARCH-001
@@ -130,7 +145,7 @@ genesis search logging --json
 
 ---
 
-## 5. Day-to-day workflow
+## 6. Day-to-day workflow
 
 ```bash
 # While coding:
@@ -164,7 +179,7 @@ JSON output is **byte-stable** — write tooling against it without fear.
 
 ---
 
-## 6. Configure rules per-project
+## 7. Configure rules per-project
 
 `genesis.config.yml`:
 
@@ -197,7 +212,7 @@ genesis config validate                # lint the config itself
 
 ---
 
-## 7. Shell completions
+## 8. Shell completions
 
 ```bash
 # zsh
@@ -213,7 +228,7 @@ genesis completion fish > ~/.config/fish/completions/genesis.fish
 
 ---
 
-## 8. Next reading
+## 9. Next reading
 
 - [`packages/cli/README.md`](../packages/cli/README.md) — full command + flag reference
 - [`docs/standards.md`](./standards.md) — the standards Genesis enforces

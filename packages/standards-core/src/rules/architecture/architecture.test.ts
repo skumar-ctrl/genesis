@@ -79,6 +79,10 @@ describe('ARCH-002: entry point pattern', () => {
     const violations = await ARCH002.validate(ctx('arch002-valid'), cfg);
     expect(violations).toHaveLength(0);
   });
+  test('no violations when composeRoutes and buildRouter are imported with aliases', async () => {
+    const violations = await ARCH002.validate(ctx('arch002-aliased'), cfg);
+    expect(violations).toHaveLength(0);
+  });
 
   test('detects missing chassis imports in src/index.ts', async () => {
     const violations = await ARCH002.validate(ctx('arch002-missing'), cfg);
@@ -242,6 +246,11 @@ describe('ARCH-008: no Lambda-to-Lambda; ApiKeyRequired', () => {
     const violations = await ARCH008.validate(ctx('arch008-no-api-key'), cfg);
     expect(violations).toHaveLength(1);
     expect(violations[0]!.message).toContain('ApiKeyRequired');
+  });
+
+  test('no violations when public /health and /warmup probes omit the API key', async () => {
+    const violations = await ARCH008.validate(ctx('arch008-public-health'), cfg);
+    expect(violations).toHaveLength(0);
   });
 
   test('error when IAM policy grants lambda:InvokeFunction', async () => {

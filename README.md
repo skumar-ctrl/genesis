@@ -14,12 +14,23 @@ genesis validate .
 
 # Scaffold a new compliant service
 genesis scaffold my-service
+# Reconcile generated code from docs/openapi.yaml
+genesis sync .
 
 # Explain a rule
 genesis explain ARCH-001
 
 # Auto-fix violations
 genesis fix . --rule TEST-001
+```
+
+### OpenAPI as source of truth
+
+```bash
+# Update docs/openapi.yaml first, then reconcile generated artifacts
+genesis sync .
+genesis sync --check              # CI-safe drift check
+genesis validate .                # includes SYNC-* drift rules when enabled
 ```
 
 ---
@@ -152,6 +163,7 @@ Commands:
   validate [path]          Run all rules and report violations
   fix [path]               Apply auto-fixes
   scaffold [serviceName]   Create a new compliant service
+  sync [path]              Generate and reconcile code from docs/openapi.yaml
   migrate [path]           Plan and apply migration of a legacy project
   explain <ruleId>         Show a rule's rationale, examples, and config
   search [query]           Find rules by keyword / tag
@@ -191,6 +203,7 @@ genesis scaffold orders-service --region eu-west-1
 cd orders-service
 pnpm install && pnpm build
 pnpm genesis validate .           # → 100/100
+pnpm genesis sync --check         # verify generated artifacts are in sync
 ```
 
 > **First-time scaffold tip.** Scaffolded services pull `@its/chassislibs` and other ITS packages from a fixed Azure Artifacts feed (URL is committed in each project's `.npmrc`). The only per-developer detail is your Azure DevOps PAT — `genesis registry login` asks for it once and writes the auth lines to `~/.npmrc`. On the first `genesis scaffold` with no auth configured, the CLI offers to do this for you inline. You can also do it ahead of time:

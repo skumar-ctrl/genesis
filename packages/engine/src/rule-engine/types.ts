@@ -15,7 +15,8 @@ export type RuleCategory =
   | 'workflow'
   | 'setup'
   | 'security'
-  | 'production';
+  | 'production'
+  | 'sync';
 
 // ─── Config types ─────────────────────────────────────────────────────────────
 
@@ -166,6 +167,17 @@ export interface PatternOverride {
   rules: Record<string, RuleOverride>;
 }
 
+export type SyncPersistence = 'dynamodb';
+export type SyncDriftSeverity = 'error' | 'warning';
+
+export interface SyncConfig {
+  enabled: boolean;
+  persistence: SyncPersistence;
+  generateSdk: boolean;
+  drift: SyncDriftSeverity;
+  managedDirs: string[];
+}
+
 export interface GenesisConfig {
   version: string;
   standards?: string;
@@ -197,4 +209,5 @@ export interface GenesisConfig {
     afterFix?: string;
     afterScaffold?: string;
   };
+  sync?: Partial<SyncConfig>;
 }

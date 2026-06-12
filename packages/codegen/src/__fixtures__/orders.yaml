@@ -1,0 +1,261 @@
+openapi: 3.1.0
+info:
+  title: Orders Service
+  version: '1.0.0'
+x-its-service:
+  name: orders-service
+  persistence: dynamodb
+  generateSdk: true
+security:
+  - jwt: []
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Health check
+      security: []
+      x-its-auth: none
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /orders:
+    post:
+      operationId: createOrder
+      summary: Create order
+      x-its-auth: jwt
+      x-its-entity: Order
+      x-its-operation: create
+      x-its-idempotent: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+    get:
+      operationId: listOrders
+      summary: List orders
+      x-its-auth: jwt
+      x-its-entity: Order
+      x-its-operation: list
+      parameters:
+        - name: customerId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: ulid
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Listed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderPage'
+  /orders/{orderId}:
+    parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: ulid
+    get:
+      operationId: getOrder
+      summary: Get order
+      x-its-auth: jwt
+      x-its-entity: Order
+      x-its-operation: get
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+    patch:
+      operationId: updateOrder
+      summary: Update order
+      x-its-auth: jwt
+      x-its-entity: Order
+      x-its-operation: update
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateOrderRequest'
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+    delete:
+      operationId: cancelOrder
+      summary: Cancel order
+      x-its-auth: jwt
+      x-its-entity: Order
+      x-its-operation: delete
+      x-its-idempotent: true
+      responses:
+        '204':
+          description: Deleted
+components:
+  schemas:
+    Order:
+      type: object
+      x-its-entity: true
+      x-its-persistence: dynamodb
+      x-its-table: Orders
+      x-its-keys:
+        partition: id
+      x-its-indexes:
+        - name: byCustomer
+          type: gsi
+          partition: customerId
+          sort: createdAt
+          projection: all
+      x-its-ttl: expiresAt
+      required: [id, customerId, status, total, currency, createdAt, updatedAt, version]
+      properties:
+        id:
+          type: string
+          format: ulid
+          x-its-generated: ulid
+          x-its-immutable: true
+        customerId:
+          type: string
+          format: ulid
+          x-its-immutable: true
+        status:
+          type: string
+          enum: [PENDING, PAID, SHIPPED, CANCELLED]
+          default: PENDING
+        total:
+          type: integer
+          format: int64
+          minimum: 0
+        currency:
+          type: string
+          enum: [GBP, EUR, USD]
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrderItem'
+        notes:
+          type: string
+          nullable: true
+        expiresAt:
+          type: integer
+          format: int64
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+          x-its-generated: timestamp:create
+          x-its-immutable: true
+        updatedAt:
+          type: string
+          format: date-time
+          x-its-generated: timestamp:update
+        version:
+          type: integer
+          x-its-generated: version
+          default: 1
+    OrderItem:
+      type: object
+      required: [sku, quantity, unitPrice]
+      properties:
+        sku:
+          type: string
+        quantity:
+          type: integer
+          minimum: 1
+        unitPrice:
+          type: integer
+          format: int64
+          minimum: 0
+    CreateOrderRequest:
+      type: object
+      required: [customerId, currency, items]
+      properties:
+        customerId:
+          type: string
+          format: ulid
+        currency:
+          type: string
+          enum: [GBP, EUR, USD]
+        items:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/OrderItem'
+        notes:
+          type: string
+          nullable: true
+    UpdateOrderRequest:
+      type: object
+      minProperties: 1
+      properties:
+        status:
+          type: string
+          enum: [PENDING, PAID, SHIPPED, CANCELLED]
+        notes:
+          type: string
+          nullable: true
+    OrderPage:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Order'
+        nextCursor:
+          type: string
+          nullable: true
+    HealthResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+    ErrorResponse:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+  responses:
+    ValidationError:
+      description: Validation failure
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'

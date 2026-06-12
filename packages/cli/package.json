@@ -13,10 +13,11 @@
     "compile": "tsc --project tsconfig.json",
     "typecheck": "tsc --project tsconfig.json --noEmit",
     "lint": "eslint src --ext .ts --max-warnings 0",
-    "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest",
+    "test": "pnpm --filter @genesis/codegen compile && pnpm --filter @genesis/projen-genesis compile && cross-env NODE_OPTIONS=--experimental-vm-modules jest",
     "clean": "rimraf dist tsconfig.tsbuildinfo"
   },
   "dependencies": {
+    "@genesis/codegen": "workspace:*",
     "@genesis/engine": "workspace:*",
     "@genesis/projen-genesis": "workspace:*",
     "@genesis/standards-core": "workspace:*",

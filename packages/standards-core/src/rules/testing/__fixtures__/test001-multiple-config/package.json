@@ -1,0 +1,7 @@
+{
+  "name": "test001-multiple-config-fixture",
+  "version": "1.0.0",
+  "jest": {
+    "collectCoverage": true
+  }
+}

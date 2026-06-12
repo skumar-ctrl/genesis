@@ -1,0 +1,29 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Resources:
+  ThingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: dist/index.handler
+      Runtime: nodejs20.x
+      Tracing: Active
+      Events:
+        GetHealth:
+          Type: Api
+          Properties:
+            Path: /health
+            Method: GET
+            ApiKeyRequired: false
+        GetWarmup:
+          Type: Api
+          Properties:
+            Path: /warmup
+            Method: GET
+            ApiKeyRequired: false
+        GetThing:
+          Type: Api
+          Properties:
+            Path: /v1/thing/{id}
+            Method: GET
+            ApiKeyRequired: true

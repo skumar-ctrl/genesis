@@ -123,7 +123,7 @@ export const API001: Rule = {
           continue;
         }
 
-        const missingPathParameters = findMissingPathParameters(normalizedPath, operation);
+        const missingPathParameters = findMissingPathParameters(normalizedPath, operation, pathItem);
         if (missingPathParameters.length > 0) {
           violations.push(
             violation(
@@ -231,12 +231,22 @@ function getOperation(pathItem: unknown, method: string): OpenApiOperation | nul
   return operation as OpenApiOperation;
 }
 
-function findMissingPathParameters(routePath: string, operation: OpenApiOperation): string[] {
+function findMissingPathParameters(
+  routePath: string,
+  operation: OpenApiOperation,
+  pathItem: unknown,
+): string[] {
   const routePathParameters = extractPathParameterNames(routePath);
   if (routePathParameters.length === 0) {
     return [];
   }
   const documentedPathParameters = extractOperationPathParameterNames(operation);
+  // OpenAPI allows path parameters to be declared once at the path-item level and
+  // shared by every operation under that path. Merge those in so a shared `{id}`
+  // parameter is not falsely reported as undocumented.
+  for (const name of extractPathItemPathParameterNames(pathItem)) {
+    documentedPathParameters.add(name);
+  }
   return routePathParameters.filter((parameterName) => !documentedPathParameters.has(parameterName));
 }
 
@@ -256,11 +266,22 @@ function extractPathParameterNames(routePath: string): string[] {
 }
 
 function extractOperationPathParameterNames(operation: OpenApiOperation): Set<string> {
+  return extractPathParameterNamesFromList(operation.parameters);
+}
+
+function extractPathItemPathParameterNames(pathItem: unknown): Set<string> {
+  if (!pathItem || typeof pathItem !== 'object') {
+    return new Set<string>();
+  }
+  return extractPathParameterNamesFromList((pathItem as { parameters?: unknown }).parameters);
+}
+
+function extractPathParameterNamesFromList(parameters: unknown): Set<string> {
   const names = new Set<string>();
-  if (!Array.isArray(operation.parameters)) {
+  if (!Array.isArray(parameters)) {
     return names;
   }
-  for (const parameter of operation.parameters) {
+  for (const parameter of parameters) {
     if (!parameter || typeof parameter !== 'object') {
       continue;
     }

@@ -420,14 +420,14 @@ Security schemes: BearerToken, ApiKey, BasicAuth, StaticHeader
 ```
 
 **Required: ESLint + Prettier**
-All projects MUST include `.eslintrc.js` and `.prettierrc` config files.
+All projects MUST include an ESLint config (`.eslintrc.cjs` recommended for `"type": "module"`) and a `.prettierrc` config file.
 
 Key ESLint rules (enforced):
 - `no-console: error` — enforce structured logging
 - `@typescript-eslint/no-explicit-any: error`
-- `@typescript-eslint/no-unused-vars: error`
-- `@typescript-eslint/no-floating-promises: error`
-- `prefer-const: error`
+- `@typescript-eslint/explicit-function-return-type: error`
+- `eqeqeq: ["error", "always"]`
+- `no-shadow: error`
 
 **Required: Package naming**
 Use scoped names: `@its/{service-name}` (e.g., `@its/comments-service`).
@@ -551,6 +551,7 @@ Required files:
 - Build MUST fail if tests fail
 - Build MUST fail if linting fails
 - NO bypassing failures to "fix later"
+- Use a single Jest configuration source (prefer `jest.config.cjs`); do not define `jest` in `package.json` when a `jest.config.*` file exists
 
 ### 35. AWS SDK v3 Required
 **All new services MUST use AWS SDK v3 (`@aws-sdk/*` packages). SDK v2 (`aws-sdk`) is prohibited.**

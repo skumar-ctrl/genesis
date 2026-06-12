@@ -15,9 +15,9 @@ const DEFAULT_REQUIRED_RULES = [
   'no-shadow',
 ];
 
-const DEFAULT_REQUIRED_CONFIG_FILE = '.eslintrc.js';
+const DEFAULT_REQUIRED_CONFIG_FILE = '.eslintrc.cjs';
 
-const ESLINT_FILES = ['.eslintrc.js', '.eslintrc.cjs', '.eslintrc.json', '.eslintrc.yml', 'eslint.config.js', 'eslint.config.mjs'];
+const ESLINT_FILES = ['.eslintrc.cjs', '.eslintrc.js', '.eslintrc.json', '.eslintrc.yml', 'eslint.config.js', 'eslint.config.mjs'];
 
 function findEslintFile(projectRoot: string): string | null {
   for (const name of ESLINT_FILES) {
@@ -30,7 +30,7 @@ function findEslintFile(projectRoot: string): string | null {
 export const INFRA006: Rule = {
   metadata: {
     id: RULE_ID,
-    name: '.eslintrc.js with required rules',
+    name: 'ESLint config with required rules',
     category: 'infrastructure',
     severity: 'error',
     description: 'An ESLint config must be present and include all required rules.',
@@ -58,9 +58,12 @@ export const INFRA006: Rule = {
   async validate(context: RuleContext, config: ResolvedRuleConfig): Promise<Violation[]> {
     const requiredRules = (config.config['requiredRules'] as string[] | undefined) ?? DEFAULT_REQUIRED_RULES;
     const requiredConfigFile = (config.config['requiredConfigFile'] as string | undefined) ?? DEFAULT_REQUIRED_CONFIG_FILE;
+    const hasExplicitRequiredConfigFile = typeof config.config['requiredConfigFile'] === 'string';
     const requiredConfigPath = join(context.projectRoot, requiredConfigFile);
+    const hasRequiredConfigFile = existsSync(requiredConfigPath);
+    const eslintPath = hasRequiredConfigFile ? requiredConfigPath : findEslintFile(context.projectRoot);
     const violations: Violation[] = [];
-    if (!existsSync(requiredConfigPath)) {
+    if (!hasRequiredConfigFile && hasExplicitRequiredConfigFile) {
       violations.push(
         violation(
           RULE_ID,
@@ -72,11 +75,21 @@ export const INFRA006: Rule = {
         ),
       );
     }
-    const eslintPath = findEslintFile(context.projectRoot);
 
     if (!eslintPath) {
+      violations.push(
+        violation(
+          RULE_ID,
+          'error',
+          requiredConfigPath,
+          `No ESLint config was found. Expected ${requiredConfigFile} or another supported ESLint config file.`,
+          `Create ${requiredConfigFile} and align it with the standards-required ESLint rules.`,
+          { autoFixAvailable: true },
+        ),
+      );
       return violations;
     }
+    const ruleTargetPath = hasRequiredConfigFile ? requiredConfigPath : eslintPath;
 
     const content = await readFile(eslintPath, 'utf-8');
 
@@ -86,7 +99,7 @@ export const INFRA006: Rule = {
           violation(
             RULE_ID, 'error', eslintPath,
             `ESLint config is missing required rule: "${rule}".`,
-            `Add "${rule}": "error" to the rules section of ${requiredConfigPath}.`,
+            `Add "${rule}": "error" to the rules section of ${ruleTargetPath}.`,
             { autoFixAvailable: true },
           ),
         );

@@ -22,6 +22,7 @@ genesis <command> [options]
   validate [path]                     Run all rules and report violations
   fix [path]                          Apply auto-fixes
   scaffold [serviceName]              Create a new compliant service
+  sync [path]                         Generate and reconcile code from docs/openapi.yaml
   migrate [path]                      Plan and apply migration of a legacy project
   explain <ruleId>                    Show a rule's rationale, examples, and config
   search [query]                      Find rules by keyword or tag
@@ -96,9 +97,24 @@ genesis scaffold [serviceName]
   --region <aws-region>   default eu-west-1
   --dir <path>            default ./<serviceName>
   --dry-run
+  --no-sync               skip post-scaffold sync generation
 ```
 
 Uses `@genesis/projen-genesis` to synth a service that passes `genesis validate` with zero violations. Prompts (TTY) for missing arguments; service names must be kebab-case, 3–40 chars.
+
+### `genesis sync [path]`
+
+```
+genesis sync [path]
+  --check
+  --dry-run
+  --force
+  --sdk
+  --yes
+  --json
+```
+
+`sync` runs the OpenAPI-driven code generation pipeline. `--dry-run` previews, `--check` reports drift without writing and exits non-zero when drift exists, and `--sdk` emits the generated SDK package.
 
 ### `genesis migrate [path]`
 

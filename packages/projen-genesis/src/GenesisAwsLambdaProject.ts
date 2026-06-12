@@ -38,6 +38,7 @@ export class GenesisAwsLambdaProject extends typescript.TypeScriptProject {
         compilerOptions: {
           strict: true,
           esModuleInterop: true,
+          skipLibCheck: true,
           noUncheckedIndexedAccess: true,
           noUnusedLocals: true,
           noUnusedParameters: true,
@@ -53,14 +54,21 @@ export class GenesisAwsLambdaProject extends typescript.TypeScriptProject {
 
     // INFRA-004: type: module
     this.package.addField('type', 'module');
+    // Keep a single Jest config source to avoid "Multiple configurations found" in scaffolded services.
+    this.package.file.addDeletionOverride('jest');
     this.gitignore.addPatterns('.genesis/');
 
     // composite is not in Projen's TypeScriptCompilerOptions interface — inject directly
     this.tsconfig?.file.addOverride('compilerOptions.composite', true);
+    this.tsconfig?.file.addDeletionOverride('compilerOptions.inlineSourceMap');
+    this.tsconfig?.file.addDeletionOverride('compilerOptions.inlineSources');
+    this.tsconfig?.file.addOverride('include', ['src/**/*.ts', 'src/**/*.json']);
+    this.tsconfigDev?.file.addDeletionOverride('compilerOptions.inlineSourceMap');
+    this.tsconfigDev?.file.addDeletionOverride('compilerOptions.inlineSources');
 
     // ARCH-001: chassis + tracing deps (exact versions — SEC-002)
     this.addDeps(
-      '@its/chassislibs@1.0.0',
+      '@its/chassislibs@2.4.0',
       '@middy/core@6.0.0',
       '@middy/http-router@6.0.0',
       '@middy/http-json-body-parser@6.0.0',
@@ -80,7 +88,7 @@ export class GenesisAwsLambdaProject extends typescript.TypeScriptProject {
       'no-shadow': 'error',
     });
 
-    new SampleFile(this, '.eslintrc.js', {
+    new SampleFile(this, '.eslintrc.cjs', {
       contents: [
         'module.exports = {',
         "  parser: '@typescript-eslint/parser',",
@@ -100,6 +108,13 @@ export class GenesisAwsLambdaProject extends typescript.TypeScriptProject {
     // SETUP-004: Projen names its lint task "eslint"; add "lint" and "lint:fix" via override
     this.package.file.addOverride('scripts.lint', 'npx eslint src --ext .ts --max-warnings 0');
     this.package.file.addOverride('scripts.lint:fix', 'npx eslint src --ext .ts --max-warnings 0 --fix');
+    this.package.file.addOverride('scripts.test', 'jest --config jest.config.cjs --coverage');
+    this.package.file.addOverride('scripts.test:watch', 'jest --config jest.config.cjs --watch');
+    this.package.file.addOverride(
+      'scripts.test:ci',
+      'jest --config jest.config.cjs --ci --coverage --maxWorkers=2',
+    );
+    this.package.file.addOverride('scripts.prebuild', 'pnpm run lint');
 
     // SETUP-005: override the package.json build script text so "lint" and "test" keywords are
     // present. addOverride applies after Projen's task rendering so it always wins.
@@ -110,11 +125,11 @@ export class GenesisAwsLambdaProject extends typescript.TypeScriptProject {
 
     // Remaining scripts Projen doesn't auto-create
     this.addScripts({
-      'test:unit': 'jest --testPathPattern=tests/unit',
-      'test:integration': 'jest --testPathPattern=tests/integration',
-      'test:integration:local': 'LOCAL=true jest --testPathPattern=tests/integration',
-      'test:integration:dev': 'ENV=dev jest --testPathPattern=tests/integration',
-      'test:e2e': 'jest --testPathPattern=tests/e2e',
+      'test:unit': 'jest --config jest.config.cjs --testPathPatterns=tests/unit',
+      'test:integration': 'jest --config jest.config.cjs --testPathPatterns=tests/integration',
+      'test:integration:local': 'LOCAL=true jest --config jest.config.cjs --testPathPatterns=tests/integration',
+      'test:integration:dev': 'ENV=dev jest --config jest.config.cjs --testPathPatterns=tests/integration',
+      'test:e2e': 'jest --config jest.config.cjs --testPathPatterns=tests/e2e',
       'docs:validate': 'npx @redocly/cli lint docs/openapi.yaml',
       'docs:serve': 'npx @redocly/cli preview-docs docs/openapi.yaml',
       'docs:bundle': 'npx @redocly/cli bundle docs/openapi.yaml -o docs/openapi.bundle.yaml',

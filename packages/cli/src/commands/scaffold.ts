@@ -1,5 +1,7 @@
 import { Command } from 'commander';
 import inquirer from 'inquirer';
+import { sync as runCodegenSync } from '@genesis/codegen';
+import { loadConfig, resolveSyncConfig } from '@genesis/engine';
 import { GenesisAwsLambdaProject } from '@genesis/projen-genesis';
 import { spawn } from 'child_process';
 import { readdir, readFile } from 'fs/promises';
@@ -24,12 +26,14 @@ export interface ScaffoldServiceOptions {
   targetDir: string;
   region: string;
   dryRun: boolean;
+  runSync?: boolean;
 }
 
 export interface ScaffoldServiceResult {
   fileCount: number;
   files: string[];
   targetDir: string;
+  syncApplied: boolean;
   /** Set when `pnpm install` ran and failed. Scaffold output is still valid. */
   installError?: string;
   /** Set when `pnpm install` was deliberately skipped (e.g. missing @its auth). */
@@ -68,6 +72,10 @@ export async function scaffoldService(
       process.env.PROJEN_DISABLE_POST = originalDisablePost;
     }
   }
+  const syncApplied = !options.dryRun && options.runSync !== false;
+  if (syncApplied) {
+    await runInitialSync(options.targetDir);
+  }
   const files = await listFiles(options.targetDir);
 
   let installError: string | undefined;
@@ -90,6 +98,7 @@ export async function scaffoldService(
     fileCount: files.length,
     files,
     targetDir: options.targetDir,
+    syncApplied,
     installError,
     installSkipped,
   };
@@ -123,6 +132,7 @@ export function buildScaffoldCommand(): Command {
     .option('--region <region>', 'AWS region for generated template', 'eu-west-1')
     .option('--dir <dir>', 'Output directory (default: <cwd>/<serviceName>)')
     .option('--dry-run', 'Synthesize files only; skip pnpm install', false)
+    .option('--no-sync', 'Skip post-scaffold sync generation', false)
     .option('--yes', 'Skip interactive confirmation before writing files', false)
     .action(
       async (
@@ -131,6 +141,7 @@ export function buildScaffoldCommand(): Command {
           region: string;
           dir?: string;
           dryRun: boolean;
+          sync: boolean;
           yes: boolean;
           quiet?: boolean;
           verbose?: boolean;
@@ -171,6 +182,7 @@ export function buildScaffoldCommand(): Command {
                 targetDir,
                 region: options.region,
                 dryRun: options.dryRun,
+                runSync: options.sync,
               }),
             { quiet: options.quiet },
           );
@@ -197,6 +209,7 @@ export function buildScaffoldCommand(): Command {
               'pnpm install',
               'pnpm build',
               'genesis validate .',
+              'genesis sync --check',
             ]);
             process.exitCode = 0;
           } else if (result.installError) {
@@ -218,6 +231,7 @@ export function buildScaffoldCommand(): Command {
                 `cd ${result.targetDir}`,
                 'pnpm build',
                 'genesis validate .',
+                'genesis sync --check',
               ]);
             }
             process.exitCode = 0;
@@ -232,6 +246,24 @@ export function buildScaffoldCommand(): Command {
   return command;
 }
 
+async function runInitialSync(projectRoot: string): Promise<void> {
+  const loadedConfig = await loadConfig(projectRoot);
+  const syncConfig = {
+    ...resolveSyncConfig(loadedConfig.config),
+    enabled: true,
+  };
+
+  const report = await runCodegenSync({
+    projectRoot,
+    mode: 'apply',
+    config: syncConfig,
+    force: true,
+  });
+  const errorDiagnostics = report.diagnostics.filter((diagnostic) => diagnostic.severity === 'error');
+  if (errorDiagnostics.length > 0) {
+    throw new Error(`Post-scaffold sync failed: ${errorDiagnostics[0]!.message}`);
+  }
+}
 /**
  * If scaffolded projects pull `@its/*` deps and the user has no Azure
  * Artifacts auth set up, prompt for a PAT and write it to `~/.npmrc`. The

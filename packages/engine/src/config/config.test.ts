@@ -3,7 +3,7 @@ import { writeFile, mkdir, rm } from 'fs/promises';
 import { join } from 'path';
 import { tmpdir } from 'os';
 import { loadConfig } from './loader.js';
-import { resolveRuleConfig } from './resolver.js';
+import { resolveRuleConfig, resolveSyncConfig } from './resolver.js';
 import type { Rule, GenesisConfig } from '../rule-engine/types.js';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -181,6 +181,32 @@ overrides:
     expect(result.config.rules?.['ARCH-001']?.enabled).toBe(false);
     expect(result.config.overrides).toHaveLength(1);
     expect(result.config.overrides?.[0]?.patterns).toContain('tests/**');
+  });
+
+  test('sync block loads without unknown-key warnings', async () => {
+    await writeConfig(`
+version: "1.0"
+sync:
+  enabled: true
+  persistence: dynamodb
+  generateSdk: true
+  drift: warning
+  managedDirs:
+    - src/models
+    - src/repositories
+`);
+
+    const result = await loadConfig(tmpDir);
+
+    expect(result.errors).toHaveLength(0);
+    expect(result.warnings).toHaveLength(0);
+    expect(result.config.sync).toEqual({
+      enabled: true,
+      persistence: 'dynamodb',
+      generateSdk: true,
+      drift: 'warning',
+      managedDirs: ['src/models', 'src/repositories'],
+    });
   });
 
   test('local extends chain merges correctly — child wins over parent', async () => {
@@ -384,5 +410,71 @@ describe('resolveRuleConfig', () => {
     const resolved = resolveRuleConfig(rule, undefined, config);
 
     expect(resolved.severity).toBe('error');
+  });
+});
+
+describe('resolveSyncConfig', () => {
+  test('returns safe defaults when sync block is absent', () => {
+    const config: GenesisConfig = { version: '1.0' };
+
+    const resolved = resolveSyncConfig(config);
+
+    expect(resolved).toEqual({
+      enabled: false,
+      persistence: 'dynamodb',
+      generateSdk: false,
+      drift: 'error',
+      managedDirs: [
+        'src/models',
+        'src/repositories',
+        'src/services',
+        'src/handlers',
+        'src/dtos',
+        'src/schemas',
+      ],
+    });
+  });
+
+  test('merges partial sync config with defaults', () => {
+    const config: GenesisConfig = {
+      version: '1.0',
+      sync: {
+        enabled: true,
+        managedDirs: ['src/models'],
+      },
+    };
+
+    const resolved = resolveSyncConfig(config);
+
+    expect(resolved).toEqual({
+      enabled: true,
+      persistence: 'dynamodb',
+      generateSdk: false,
+      drift: 'error',
+      managedDirs: ['src/models'],
+    });
+  });
+
+  test('accepts explicit sync options without mutation', () => {
+    const config: GenesisConfig = {
+      version: '1.0',
+      sync: {
+        enabled: true,
+        persistence: 'dynamodb',
+        generateSdk: true,
+        drift: 'warning',
+        managedDirs: ['src/custom'],
+      },
+    };
+
+    const resolved = resolveSyncConfig(config);
+
+    expect(resolved).toEqual({
+      enabled: true,
+      persistence: 'dynamodb',
+      generateSdk: true,
+      drift: 'warning',
+      managedDirs: ['src/custom'],
+    });
   });
 });

@@ -53,6 +53,9 @@ importers:
 
   packages/cli:
     dependencies:
+      '@genesis/codegen':
+        specifier: workspace:*
+        version: link:../codegen
       '@genesis/engine':
         specifier: workspace:*
         version: link:../engine
@@ -97,6 +100,43 @@ importers:
         specifier: 4.0.9
         version: 4.0.9
       '@types/micromatch':
+        specifier: 4.0.9
+        version: 4.0.9
+      '@types/node':
+        specifier: 20.14.11
+        version: 20.14.11
+      cross-env:
+        specifier: 7.0.3
+        version: 7.0.3
+      jest:
+        specifier: 29.7.0
+        version: 29.7.0(@types/node@20.14.11)(ts-node@10.9.2(@types/node@20.14.11)(typescript@5.5.4))
+      rimraf:
+        specifier: 5.0.10
+        version: 5.0.10
+      ts-jest:
+        specifier: 29.2.3
+        version: 29.2.3(@babel/core@7.29.7)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.7))(jest@29.7.0(@types/node@20.14.11)(ts-node@10.9.2(@types/node@20.14.11)(typescript@5.5.4)))(typescript@5.5.4)
+      typescript:
+        specifier: 5.5.4
+        version: 5.5.4
+
+  packages/codegen:
+    dependencies:
+      '@genesis/engine':
+        specifier: workspace:*
+        version: link:../engine
+      js-yaml:
+        specifier: 4.1.0
+        version: 4.1.0
+    devDependencies:
+      '@jest/globals':
+        specifier: 29.7.0
+        version: 29.7.0
+      '@types/jest':
+        specifier: 29.5.12
+        version: 29.5.12
+      '@types/js-yaml':
         specifier: 4.0.9
         version: 4.0.9
       '@types/node':
@@ -175,6 +215,9 @@ importers:
 
   packages/mcp:
     dependencies:
+      '@genesis/codegen':
+        specifier: workspace:*
+        version: link:../codegen
       '@genesis/engine':
         specifier: workspace:*
         version: link:../engine
@@ -255,6 +298,9 @@ importers:
 
   packages/standards-core:
     dependencies:
+      '@genesis/codegen':
+        specifier: workspace:*
+        version: link:../codegen
       '@genesis/engine':
         specifier: workspace:*
         version: link:../engine

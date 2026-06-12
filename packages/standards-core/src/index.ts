@@ -57,6 +57,11 @@ import { SETUP002 } from './rules/setup/SETUP-002.js';
 import { SETUP003 } from './rules/setup/SETUP-003.js';
 import { SETUP004 } from './rules/setup/SETUP-004.js';
 import { SETUP005 } from './rules/setup/SETUP-005.js';
+import { SYNC001 } from './rules/sync/SYNC-001.js';
+import { SYNC002 } from './rules/sync/SYNC-002.js';
+import { SYNC003 } from './rules/sync/SYNC-003.js';
+import { SYNC004 } from './rules/sync/SYNC-004.js';
+import { SYNC005 } from './rules/sync/SYNC-005.js';
 import { PROD001 } from './rules/production/PROD-001.js';
 import { PROD002 } from './rules/production/PROD-002.js';
 import { PROD003 } from './rules/production/PROD-003.js';
@@ -79,6 +84,7 @@ export const rules: Rule[] = [
   TEST001, TEST002, TEST003, TEST004, TEST005,
   FLOW001, FLOW002, FLOW003,
   SETUP001, SETUP002, SETUP003, SETUP004, SETUP005,
+  SYNC001, SYNC002, SYNC003, SYNC004, SYNC005,
   PROD001, PROD002, PROD003, PROD004, PROD005, PROD006, PROD007, PROD008, PROD009,
 ];
 

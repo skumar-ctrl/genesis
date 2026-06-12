@@ -8,6 +8,7 @@ const RULE_ID = 'INFRA-003';
 const DEFAULT_REQUIRED_FLAGS = [
   'strict',
   'esModuleInterop',
+  'skipLibCheck',
   'noUncheckedIndexedAccess',
   'noUnusedLocals',
   'noUnusedParameters',

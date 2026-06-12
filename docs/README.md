@@ -5,6 +5,7 @@
 | [`getting-started.md`](./getting-started.md) | 10-minute walkthrough — install, scaffold, validate, fix, configure |
 | [`standards.md`](./standards.md) | The ITS Global Development Standards that Genesis enforces |
 | [`plugin-authoring.md`](./plugin-authoring.md) | How to author and publish a third-party rule plugin |
+| [`specs/openapi-as-source-of-truth/README.md`](./specs/openapi-as-source-of-truth/README.md) | OpenAPI-as-source-of-truth specification, tasks, and reference docs |
 | [`genesis-architecture.drawio`](./genesis-architecture.drawio) | Component and integration architecture diagram (draw.io source) |
 
 See also:

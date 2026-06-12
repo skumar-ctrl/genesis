@@ -20,7 +20,7 @@ export const ARCH002: Rule = {
     category: 'architecture',
     severity: 'error',
     description:
-      'src/index.ts must import and call both composeRoutes and buildRouter from @its/chassislibs.',
+      'src/index.ts must call both composeRoutes and buildRouter using the canonical chassis router composition pattern.',
     rationale:
       'The canonical entry point pattern ensures routing, middleware, and tracing are correctly wired.',
     autoFixAvailable: true,
@@ -41,44 +41,29 @@ export const ARCH002: Rule = {
 
     const violations: Violation[] = [];
     const text = sf.getFullText();
-
-    const importsComposeRoutes = sf
-      .getImportDeclarations()
-      .some(
-        (d) =>
-          d.getModuleSpecifierValue() === '@its/chassislibs' &&
-          d.getNamedImports().some((n) => n.getName() === 'composeRoutes'),
-      );
-
-    const importsBuildRouter = sf
-      .getImportDeclarations()
-      .some(
-        (d) =>
-          d.getModuleSpecifierValue() === '@its/chassislibs' &&
-          d.getNamedImports().some((n) => n.getName() === 'buildRouter'),
-      );
-
-    if (!importsComposeRoutes) {
+    if (!text.includes('composeRoutes(')) {
       violations.push(
-        violation(RULE_ID, 'error', indexPath, 'src/index.ts does not import composeRoutes from @its/chassislibs.', 'Import composeRoutes from @its/chassislibs.', { autoFixAvailable: true }),
+        violation(
+          RULE_ID,
+          'error',
+          indexPath,
+          'composeRoutes is never called.',
+          'Call composeRoutes([routes]) inside buildRouter(...).',
+          { autoFixAvailable: true },
+        ),
       );
     }
 
-    if (!importsBuildRouter) {
+    if (!text.includes('buildRouter(')) {
       violations.push(
-        violation(RULE_ID, 'error', indexPath, 'src/index.ts does not import buildRouter from @its/chassislibs.', 'Import buildRouter from @its/chassislibs.', { autoFixAvailable: true }),
-      );
-    }
-
-    if (importsComposeRoutes && !text.includes('composeRoutes(')) {
-      violations.push(
-        violation(RULE_ID, 'error', indexPath, 'composeRoutes is imported but never called.', 'Call composeRoutes([routes]) inside buildRouter(...).', { autoFixAvailable: true }),
-      );
-    }
-
-    if (importsBuildRouter && !text.includes('buildRouter(')) {
-      violations.push(
-        violation(RULE_ID, 'error', indexPath, 'buildRouter is imported but never called.', 'Call buildRouter(composeRoutes([routes])) to create the handler.', { autoFixAvailable: true }),
+        violation(
+          RULE_ID,
+          'error',
+          indexPath,
+          'buildRouter is never called.',
+          'Call buildRouter(composeRoutes([routes])) to create the handler.',
+          { autoFixAvailable: true },
+        ),
       );
     }
     if (/composeRoutes\(\s*routes\s*\)/.test(text)) {

@@ -13,6 +13,7 @@ const COMPLETION_COMMANDS = [
   'mcp',
   'registry',
   'doctor',
+  'sync',
   'completion',
 ];
 

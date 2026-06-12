@@ -22,6 +22,7 @@ const KNOWN_TOP_LEVEL_KEYS = new Set([
   'scaffold',
   'mcp',
   'hooks',
+  'sync',
 ]);
 
 /**
@@ -190,7 +191,26 @@ function parseConfig(obj: Record<string, unknown>): GenesisConfig {
     scaffold: obj['scaffold'] as GenesisConfig['scaffold'],
     mcp: obj['mcp'] as GenesisConfig['mcp'],
     hooks: obj['hooks'] as GenesisConfig['hooks'],
+    sync: obj['sync'] as GenesisConfig['sync'],
   };
+}
+
+function mergeSyncConfig(
+  parent: GenesisConfig['sync'] | undefined,
+  child: GenesisConfig['sync'] | undefined,
+): GenesisConfig['sync'] | undefined {
+  if (!parent && !child) {
+    return undefined;
+  }
+
+  const merged = { ...parent, ...child };
+  if (child?.managedDirs) {
+    merged.managedDirs = child.managedDirs;
+  } else if (!child && parent?.managedDirs) {
+    merged.managedDirs = parent.managedDirs;
+  }
+
+  return merged;
 }
 
 /** Merge two configs: later (b) wins over earlier (a). */
@@ -207,6 +227,7 @@ function mergeConfigs(a: GenesisConfig, b: GenesisConfig): GenesisConfig {
     scaffold: { ...a.scaffold, ...b.scaffold },
     mcp: { ...a.mcp, ...b.mcp },
     hooks: { ...a.hooks, ...b.hooks },
+    sync: mergeSyncConfig(a.sync, b.sync),
   };
 }
 

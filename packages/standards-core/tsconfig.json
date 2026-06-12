@@ -6,7 +6,8 @@
     "tsBuildInfoFile": "tsconfig.tsbuildinfo"
   },
   "references": [
-    { "path": "../engine" }
+    { "path": "../engine" },
+    { "path": "../codegen" }
   ],
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist", "**/*.test.ts", "**/__fixtures__/**"]

@@ -1,0 +1,46 @@
+openapi: 3.1.0
+info:
+  title: Health Only Service
+  version: '1.0.0'
+x-its-service:
+  name: health-service
+  persistence: dynamodb
+  generateSdk: false
+security:
+  - ApiKeyAuth: []
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Health check
+      security: []
+      x-its-auth: none
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /warmup:
+    get:
+      operationId: getWarmup
+      summary: Warmup
+      security: []
+      x-its-auth: none
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ok, warm]

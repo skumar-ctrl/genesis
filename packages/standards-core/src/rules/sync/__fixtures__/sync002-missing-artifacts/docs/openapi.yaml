@@ -1,0 +1,70 @@
+openapi: "3.0.3"
+info:
+  title: Sync Test API
+  version: "1.0.0"
+x-its-service:
+  name: orders-service
+  persistence: dynamodb
+paths:
+  /v1/order:
+    post:
+      operationId: createOrder
+      x-its-entity: Order
+      x-its-operation: create
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+  /v1/order/{orderId}:
+    get:
+      operationId: getOrder
+      x-its-entity: Order
+      x-its-operation: get
+      parameters:
+        - in: path
+          name: orderId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+components:
+  schemas:
+    Order:
+      type: object
+      x-its-entity: true
+      required:
+        - id
+        - status
+        - total
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+        total:
+          type: number
+    CreateOrderRequest:
+      type: object
+      required:
+        - status
+        - total
+      properties:
+        status:
+          type: string
+        total:
+          type: number

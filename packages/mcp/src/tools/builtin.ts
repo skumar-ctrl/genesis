@@ -1,5 +1,6 @@
 import {
   loadConfig,
+  resolveSyncConfig,
   loadPlugins,
   scoreValidationResult,
   buildMigrationPlanMarkdown,
@@ -77,6 +78,14 @@ function scaffoldServiceTool(): GenesisMcpTool {
           process.env.PROJEN_DISABLE_POST = originalDisablePost;
         }
       }
+      const { sync } = await import('@genesis/codegen');
+      const loadedConfig = await loadConfig(targetDir);
+      const syncConfig = resolveSyncConfig(loadedConfig.config);
+      await sync({
+        projectRoot: targetDir,
+        mode: 'apply',
+        config: syncConfig,
+      });
 
       const fs = await import('fs/promises');
       const entries = await fs.readdir(targetDir, { recursive: true });

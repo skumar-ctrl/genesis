@@ -12,6 +12,7 @@ import { buildMigrateCommand } from './commands/migrate.js';
 import { buildRegistryCommand } from './commands/registry.js';
 import { buildScaffoldCommand } from './commands/scaffold.js';
 import { buildSearchCommand } from './commands/search.js';
+import { buildSyncCommand } from './commands/sync.js';
 import { buildValidateCommand } from './commands/validate.js';
 import { c, configureTheme } from './ui/theme.js';
 import { configureSymbols } from './ui/symbols.js';
@@ -51,6 +52,7 @@ export function buildGenesisProgram(): Command {
   registerCommand(program, buildRegistryCommand());
   registerCommand(program, buildScaffoldCommand());
   registerCommand(program, buildSearchCommand());
+  registerCommand(program, buildSyncCommand());
   registerCommand(program, buildValidateCommand());
 
   program.showSuggestionAfterError();
@@ -80,6 +82,7 @@ export function buildGenesisProgram(): Command {
       '  genesis fix . --rule TEST-001',
       '  genesis mcp status',
       '  genesis search logging --tag observability',
+      '  genesis sync . --check',
     ].join('\n'),
   );
 

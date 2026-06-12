@@ -96,6 +96,7 @@ describe('INFRA-003: tsconfig required flags', () => {
     expect(v.length).toBeGreaterThan(0);
     expect(v[0]!.message).toContain('strict');
     expect(v.some((violation) => violation.message.includes('noFallthroughCasesInSwitch'))).toBe(true);
+    expect(v.some((violation) => violation.message.includes('skipLibCheck'))).toBe(true);
   });
 
   test('validates extra flag added via config', async () => {
@@ -138,13 +139,13 @@ describe('INFRA-005: .js extension on imports', () => {
 
 // ─── INFRA-006 ────────────────────────────────────────────────────────────────
 
-describe('INFRA-006: .eslintrc.js with required rules', () => {
-  test('no violations when .eslintrc.js has all rules', async () => {
+describe('INFRA-006: ESLint config with required rules', () => {
+  test('no violations when ESLint config has all rules', async () => {
     const v = await INFRA006.validate(ctx('infra-compliant'), cfg);
     expect(v).toHaveLength(0);
   });
 
-  test('error when .eslintrc.js is missing', async () => {
+  test('error when ESLint config is missing', async () => {
     const v = await INFRA006.validate(ctx('infra006-no-eslint'), cfg);
     expect(v.length).toBeGreaterThan(0);
     expect(v[0]!.autoFixAvailable).toBe(true);

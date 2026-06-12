@@ -6,6 +6,7 @@
     "tsBuildInfoFile": "tsconfig.tsbuildinfo"
   },
   "references": [
+    { "path": "../codegen" },
     { "path": "../engine" },
     { "path": "../standards-core" },
     { "path": "../projen-genesis" }

@@ -6,7 +6,34 @@ import type {
   RuleConfigValue,
   RuleOverride,
   Severity,
+  SyncConfig,
 } from '../rule-engine/types.js';
+
+const DEFAULT_SYNC_MANAGED_DIRS = [
+  'src/models',
+  'src/repositories',
+  'src/services',
+  'src/handlers',
+  'src/dtos',
+  'src/schemas',
+];
+
+/**
+ * Resolves the sync config with safe defaults so sync is always opt-in.
+ */
+export function resolveSyncConfig(config: GenesisConfig): SyncConfig {
+  const syncConfig = config.sync;
+
+  return {
+    enabled: syncConfig?.enabled ?? false,
+    persistence: syncConfig?.persistence ?? 'dynamodb',
+    generateSdk: syncConfig?.generateSdk ?? false,
+    drift: syncConfig?.drift ?? 'error',
+    managedDirs: syncConfig?.managedDirs
+      ? [...syncConfig.managedDirs]
+      : [...DEFAULT_SYNC_MANAGED_DIRS],
+  };
+}
 
 /**
  * Resolves the effective config for a rule + optional file path.

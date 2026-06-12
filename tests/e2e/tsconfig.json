@@ -11,6 +11,7 @@
     "paths": {
       "@genesis/engine": ["../../packages/engine/src/index.ts"],
       "@genesis/cli": ["../../packages/cli/src/index.ts"],
+      "@genesis/codegen": ["../../packages/codegen/src/index.ts"],
       "@genesis/mcp": ["../../packages/mcp/src/server.ts"],
       "@genesis/standards-core": ["../../packages/standards-core/src/index.ts"]
     }

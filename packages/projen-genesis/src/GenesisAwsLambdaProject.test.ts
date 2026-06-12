@@ -25,6 +25,11 @@ describe('package.json', () => {
     expect(pkg.type).toBe('module');
   });
 
+  it('uses a single Jest config source (no package.json jest block)', () => {
+    const pkg = snapshot['package.json'] as Record<string, unknown>;
+    expect(pkg.jest).toBeUndefined();
+  });
+
   // ARCH-001
   it('has @its/chassislibs dependency', () => {
     const pkg = snapshot['package.json'] as Record<string, unknown>;
@@ -72,11 +77,12 @@ describe('package.json', () => {
     expect(scripts.build).toContain('test');
   });
 
-  // SETUP-004: 14 required scripts present
+  // SETUP-004 + Rule 33 baseline scripts
   it.each([
     'build', 'lint', 'lint:fix', 'test', 'test:unit',
     'test:integration', 'test:integration:local', 'test:integration:dev',
-    'test:e2e', 'docs:validate', 'docs:serve', 'docs:bundle', 'start', 'start:local', 'generate', 'precommit',
+    'test:e2e', 'test:ci', 'prebuild', 'docs:validate', 'docs:serve',
+    'docs:bundle', 'start', 'start:local', 'generate', 'precommit',
   ])('has required script "%s" (SETUP-004)', (scriptName: string) => {
     const pkg = snapshot['package.json'] as Record<string, unknown>;
     const scripts = pkg.scripts as Record<string, string>;
@@ -98,13 +104,27 @@ describe('package.json', () => {
   });
 });
 
+describe('src/dtos', () => {
+  it('scaffolds operation DTO file for getHealth', () => {
+    const content = snapshot['src/dtos/get-health.dto.ts'] as string;
+    expect(content).toContain('export type GetHealthRequest = void;');
+    expect(content).toContain('export type GetHealthResponse = HealthResponse;');
+  });
+
+  it('scaffolds operation DTO file for getWarmup', () => {
+    const content = snapshot['src/dtos/get-warmup.dto.ts'] as string;
+    expect(content).toContain('export type GetWarmupRequest = void;');
+    expect(content).toContain('export type GetWarmupResponse = HealthResponse;');
+  });
+});
+
 // ─── INFRA-003: tsconfig flags ────────────────────────────────────────────────
 describe('tsconfig.json', () => {
   it('has all required compiler flags (INFRA-003)', () => {
     const tsconfig = snapshot['tsconfig.json'] as { compilerOptions: Record<string, unknown> };
     const opts = tsconfig.compilerOptions;
     const required = ['strict', 'esModuleInterop', 'noUncheckedIndexedAccess', 'noUnusedLocals',
-      'noUnusedParameters', 'noFallthroughCasesInSwitch', 'composite',
+      'noUnusedParameters', 'noFallthroughCasesInSwitch', 'composite', 'skipLibCheck',
       'declaration', 'sourceMap', 'target', 'module'];
     for (const flag of required) {
       // Each entry must be present and truthy (not undefined/false)
@@ -112,10 +132,27 @@ describe('tsconfig.json', () => {
       expect(opts[flag]).not.toBe(false);
     }
   });
+
+  it('does not define inlineSourceMap alongside sourceMap in dev config', () => {
+    const tsconfigDev = snapshot['tsconfig.dev.json'] as { compilerOptions: Record<string, unknown> };
+    const opts = tsconfigDev.compilerOptions;
+    expect(opts.inlineSourceMap).toBeUndefined();
+    expect(opts.inlineSources).toBeUndefined();
+    expect(opts.sourceMap).toBe(true);
+  });
+
+  it('includes JSON schema files in tsconfig include patterns', () => {
+    const tsconfig = snapshot['tsconfig.json'] as { include: string[] };
+    expect(tsconfig.include).toContain('src/**/*.json');
+  });
 });
 
 // ─── INFRA-006: ESLint rules ───────────────────────────────────────────────────
 describe('ESLint config', () => {
+  it('uses .eslintrc.cjs for type:module projects', () => {
+    expect(snapshot['.eslintrc.cjs']).toBeDefined();
+    expect(snapshot['.eslintrc.js']).toBeUndefined();
+  });
   it('contains all required rules (INFRA-006)', () => {
     const eslintKey = Object.keys(snapshot).find((k) => k.includes('eslintrc') || k.includes('eslint.config'));
     expect(eslintKey).toBeDefined();
@@ -158,6 +195,13 @@ describe('src/index.ts', () => {
     const content = snapshot['src/index.ts'] as string;
     expect(content).toContain("'./routes/router.js'");
   });
+
+  it('uses direct composeRoutes and buildRouter wiring from chassislibs', () => {
+    const content = snapshot['src/index.ts'] as string;
+    expect(content).toContain("import { composeRoutes, buildRouter } from '@its/chassislibs';");
+    expect(content).toContain('buildRouter(composeRoutes([routes]))');
+    expect(content).not.toContain('??');
+  });
 });
 
 // ─── ARCH-005: router only has route definitions ───────────────────────────────
@@ -172,11 +216,10 @@ describe('src/routes/router.ts', () => {
     expect(content).toContain('export const routes');
   });
 
-  it('uses ExtendedRoute from @its/chassislibs for route typing (ARCH-002)', () => {
+  it('imports ExtendedRoute from @its/chassislibs for route typing (ARCH-002)', () => {
     const content = snapshot['src/routes/router.ts'] as string;
-    expect(content).toContain("import type { ExtendedRoute } from '@its/chassislibs'");
+    expect(content).toContain("import type { ExtendedRoute } from '@its/chassislibs';");
     expect(content).toContain('ExtendedRoute[]');
-    expect(content).not.toContain('@its/chassislibs/router.js');
   });
 
   it('contains GET /health route (API-006)', () => {
@@ -230,12 +273,44 @@ describe('docs/openapi.yaml', () => {
     const content = snapshot['docs/openapi.yaml'] as string;
     expect(content).toContain('openapi: 3');
   });
+
+  it('contains x-its-service metadata for sync generation', () => {
+    const content = snapshot['docs/openapi.yaml'] as string;
+    expect(content).toContain('x-its-service:');
+    expect(content).toContain('persistence: dynamodb');
+  });
+
+  it('defines servers and security metadata required by docs linting', () => {
+    const content = snapshot['docs/openapi.yaml'] as string;
+    expect(content).toContain('servers:');
+    expect(content).toContain('https://{stage}.api.its.dev');
+    expect(content).toContain('securitySchemes:');
+    expect(content).toContain('ApiKeyAuth:');
+    expect(content).toContain('security: []');
+  });
+
+  it('uses internal component refs and includes commented sync examples', () => {
+    const content = snapshot['docs/openapi.yaml'] as string;
+    expect(content).toContain("$ref: '#/components/schemas/HealthResponse'");
+    expect(content).toContain('# /v1/example-entity:');
+  });
+
+  it('allows both health and warmup status values in the default schema', () => {
+    const content = snapshot['docs/openapi.yaml'] as string;
+    expect(content).toContain('enum: [ok, warm]');
+  });
 });
 
 // ─── API-004: schemas dir ─────────────────────────────────────────────────────
 describe('src/schemas/', () => {
   it('contains health-response.json (API-004)', () => {
     expect(snapshot['src/schemas/health-response.json']).toBeDefined();
+  });
+});
+
+describe('src/types/chassislibs-router-compat.d.ts', () => {
+  it('is not scaffolded because route compatibility types are declared locally', () => {
+    expect(snapshot['src/types/chassislibs-router-compat.d.ts']).toBeUndefined();
   });
 });
 
@@ -250,9 +325,16 @@ describe('template.yaml', () => {
     expect(content).toContain('Tracing: Active');
   });
 
-  it('has ApiKeyRequired: true (ARCH-008)', () => {
+  it('marks public probes ApiKeyRequired: false (ARCH-008 exemption)', () => {
     const content = snapshot['template.yaml'] as string;
-    expect(content).toContain('ApiKeyRequired: true');
+    expect(content).toContain('ApiKeyRequired: false');
+  });
+
+  it('provisions an API key and usage plan for keyed operations', () => {
+    const content = snapshot['template.yaml'] as string;
+    expect(content).toContain('AWS::ApiGateway::ApiKey');
+    expect(content).toContain('AWS::ApiGateway::UsagePlan');
+    expect(content).toContain('AWS::ApiGateway::UsagePlanKey');
   });
 
   it('has single Lambda function (ARCH-007)', () => {
@@ -263,18 +345,18 @@ describe('template.yaml', () => {
 });
 
 // ─── TEST-001: jest coverage thresholds ───────────────────────────────────────
-describe('jest.config.js', () => {
+describe('jest.config.cjs', () => {
   it('exists (TEST-001)', () => {
-    expect(snapshot['jest.config.js']).toBeDefined();
+    expect(snapshot['jest.config.cjs']).toBeDefined();
   });
 
   it('has lines coverage threshold >= 80 (TEST-001)', () => {
-    const content = snapshot['jest.config.js'] as string;
+    const content = snapshot['jest.config.cjs'] as string;
     expect(content).toContain('lines: 80');
   });
 
   it('has branches coverage threshold >= 70 (TEST-001)', () => {
-    const content = snapshot['jest.config.js'] as string;
+    const content = snapshot['jest.config.cjs'] as string;
     expect(content).toContain('branches: 70');
   });
 });
@@ -287,6 +369,12 @@ describe('test directories', () => {
       expect(snapshot[filePath]).toBeDefined();
     },
   );
+
+  it('includes an executable baseline unit test', () => {
+    const content = snapshot['tests/unit/health-handlers.test.ts'] as string;
+    expect(content).toContain('getHealth');
+    expect(content).toContain('getWarmup');
+  });
 });
 
 // ─── TEST-004: mock adapters ───────────────────────────────────────────────────
@@ -345,6 +433,13 @@ describe('genesis.config.yml', () => {
   it('exists with projectType: service', () => {
     const content = snapshot['genesis.config.yml'] as string;
     expect(content).toContain('projectType: service');
+  });
+
+  it('enables sync by default for scaffolded services', () => {
+    const content = snapshot['genesis.config.yml'] as string;
+    expect(content).toContain('sync:');
+    expect(content).toContain('enabled: true');
+    expect(content).toContain('persistence: dynamodb');
   });
 });
 

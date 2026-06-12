@@ -77,6 +77,8 @@ export const ARCH008: Rule = {
         const events = (props['Events'] as Record<string, ApiEvent> | undefined) ?? {};
         for (const [eventName, event] of Object.entries(events)) {
           if (event.Type !== 'Api' && event.Type !== 'HttpApi') continue;
+          // Public liveness/warmup probes (x-its-auth: none) are intentionally keyless.
+          if (event.Properties?.Path === '/health' || event.Properties?.Path === '/warmup') continue;
           if (event.Properties?.ApiKeyRequired !== true) {
             violations.push(
               violation(
@@ -126,7 +128,7 @@ export const ARCH008: Rule = {
       'Services must:',
       '  1. NOT grant lambda:InvokeFunction in IAM policies',
       '  2. NOT use @aws-sdk/client-lambda InvokeCommand',
-      '  3. Set ApiKeyRequired: true on ALL API Gateway event definitions',
+      '  3. Set ApiKeyRequired: true on all API Gateway events except the public /health and /warmup probes',
       '',
       'Use API Gateway as the integration point between services.',
       'This ensures auth, rate limiting, and observability at the gateway layer.',

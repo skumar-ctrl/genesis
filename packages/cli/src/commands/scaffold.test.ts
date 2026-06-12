@@ -44,6 +44,7 @@ describe('buildScaffoldCommand', () => {
     expect(cmd.options.find((o: { long?: string }) => o.long === '--region')).toBeDefined();
     expect(cmd.options.find((o: { long?: string }) => o.long === '--dir')).toBeDefined();
     expect(cmd.options.find((o: { long?: string }) => o.long === '--dry-run')).toBeDefined();
+    expect(cmd.options.find((o: { long?: string }) => o.long === '--no-sync')).toBeDefined();
     expect(cmd.options.find((o: { long?: string }) => o.long === '--yes')).toBeDefined();
   });
 });
@@ -70,9 +71,24 @@ describe('scaffoldService', () => {
     });
 
     expect(result.fileCount).toBeGreaterThan(0);
+    expect(result.syncApplied).toBe(false);
     await expect(access(join(targetDir, 'package.json'), constants.F_OK)).resolves.toBeUndefined();
     await expect(access(join(targetDir, 'template.yaml'), constants.F_OK)).resolves.toBeUndefined();
     const gitignore = await readFile(join(targetDir, '.gitignore'), 'utf-8');
     expect(gitignore).toContain('.genesis/');
+  });
+
+  test('runs sync after synth by default when not in dry-run mode', async () => {
+    const targetDir = join(tempRoot, 'generated-with-sync');
+    const result = await scaffoldService({
+      serviceName: 'payments-service',
+      targetDir,
+      region: 'eu-west-1',
+      dryRun: false,
+      runSync: true,
+    });
+
+    expect(result.syncApplied).toBe(true);
+    await expect(access(join(targetDir, '.genesis', 'sync-manifest.json'), constants.F_OK)).resolves.toBeUndefined();
   });
 });

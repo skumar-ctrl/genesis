@@ -17,6 +17,7 @@
     "clean": "rimraf dist tsconfig.tsbuildinfo"
   },
   "dependencies": {
+    "@genesis/codegen": "workspace:*",
     "@genesis/engine": "workspace:*",
     "@genesis/projen-genesis": "workspace:*",
     "@genesis/standards-core": "workspace:*",

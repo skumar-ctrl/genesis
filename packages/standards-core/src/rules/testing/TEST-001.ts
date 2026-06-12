@@ -8,7 +8,11 @@ const RULE_ID = 'TEST-001';
 const DEFAULT_LINES = 80;
 const DEFAULT_BRANCHES = 70;
 
-const JEST_CONFIGS = ['jest.config.js', 'jest.config.ts', 'jest.config.mjs', 'jest.config.cjs'];
+const JEST_CONFIGS = ['jest.config.cjs', 'jest.config.js', 'jest.config.ts', 'jest.config.mjs'];
+
+type PackageJson = {
+  jest?: unknown;
+};
 
 export const TEST001: Rule = {
   metadata: {
@@ -37,12 +41,38 @@ export const TEST001: Rule = {
   async validate(context: RuleContext, config: ResolvedRuleConfig): Promise<Violation[]> {
     const requiredLines = (config.config['lines'] as number | undefined) ?? DEFAULT_LINES;
     const requiredBranches = (config.config['branches'] as number | undefined) ?? DEFAULT_BRANCHES;
+    const packageJsonPath = join(context.projectRoot, 'package.json');
+    const configFiles = JEST_CONFIGS.map((f) => join(context.projectRoot, f)).filter(existsSync);
+    let hasPackageJsonJest = false;
+    if (existsSync(packageJsonPath)) {
+      try {
+        const packageJson = JSON.parse(await readFile(packageJsonPath, 'utf-8')) as PackageJson;
+        hasPackageJsonJest = packageJson.jest !== undefined;
+      } catch {
+        hasPackageJsonJest = false;
+      }
+    }
 
-    const configFile = JEST_CONFIGS.map((f) => join(context.projectRoot, f)).find(existsSync);
+    if (configFiles.length > 1 || (configFiles.length > 0 && hasPackageJsonJest)) {
+      const sources = [
+        ...configFiles,
+        ...(hasPackageJsonJest ? [`${packageJsonPath}#jest`] : []),
+      ];
+      return [violation(
+        RULE_ID,
+        'error',
+        configFiles[0] ?? packageJsonPath,
+        `Multiple Jest configuration sources found: ${sources.join(', ')}.`,
+        'Keep only one Jest configuration source (prefer jest.config.cjs) and remove duplicates.',
+        { autoFixAvailable: false },
+      )];
+    }
+
+    const configFile = configFiles[0];
     if (!configFile) {
-      return [violation(RULE_ID, 'error', join(context.projectRoot, 'jest.config.js'),
+      return [violation(RULE_ID, 'error', join(context.projectRoot, 'jest.config.cjs'),
         'No Jest configuration file found.',
-        'Create jest.config.js with coverageThreshold.global.lines and branches settings.',
+        'Create jest.config.cjs with coverageThreshold.global.lines and branches settings.',
         { autoFixAvailable: true })];
     }
 
@@ -91,10 +121,10 @@ export const TEST001: Rule = {
     const { writeFile } = await import('fs/promises');
 
     const configFile = JEST_CONFIGS.map((f) => join(context.projectRoot, f)).find(existsSync)
-      ?? join(context.projectRoot, 'jest.config.js');
+      ?? join(context.projectRoot, 'jest.config.cjs');
 
     if (!existsSync(configFile)) {
-      const content = `export default {
+      const content = `module.exports = {
   collectCoverage: true,
   coverageThreshold: {
     global: {
@@ -104,7 +134,7 @@ export const TEST001: Rule = {
   },
 };\n`;
       await writeFile(configFile, content, 'utf-8');
-      return [{ ruleId: RULE_ID, filePath: configFile, applied: true, diff: 'Created jest.config.js with coverage thresholds' }];
+      return [{ ruleId: RULE_ID, filePath: configFile, applied: true, diff: 'Created jest.config.cjs with coverage thresholds' }];
     }
     const originalContent = await readFile(configFile, 'utf-8');
     let content = originalContent;
@@ -131,7 +161,7 @@ export const TEST001: Rule = {
       '',
       `Default: lines ≥ ${DEFAULT_LINES}%, branches ≥ ${DEFAULT_BRANCHES}%`,
       '',
-      'Example jest.config.js:',
+      'Example jest.config.cjs:',
       '  coverageThreshold: {',
       '    global: { lines: 80, branches: 70 }',
       '  }',
